@@ -1,7 +1,7 @@
 PASS abre as duas janelas visiveis com "Como funciona" na primeira vez ÔÇö duas janelas em primeiro plano
-PASS perfil opcional e criacao de sala com codigo curto ÔÇö sala #7650
+PASS perfil opcional e criacao de sala com codigo curto ÔÇö sala #5599
 SHOT F01-qr-code-convite
-PASS QR Code do convite abre dialogo e gera imagem local ÔÇö QR 208px ┬À glupstreamxd://glup-7650
+PASS QR Code do convite abre dialogo e gera imagem local ÔÇö QR 208px ┬À glupstreamxd://glup-5599
 SHOT F02-config-tema-brand
 PASS seletor de temas mostra 10 opcoes e aplica Roxo & Creme ÔÇö 10 temas
 SHOT F03-pedido-de-entrada

@@ -31,6 +31,7 @@
         if (match) { this.selected = { ...this.selected, pid: match.pid, rootPid: match.rootPid, name: match.name, icon: match.icon || this.selected.icon, matched: true }; }
         else if (this.selected) this.selected = { ...this.selected, matched: false };
         this.emit('apps');
+        this.renderApps();
         this.updateMeters();
         if (this.selected) this.refreshUi();
       });
@@ -116,7 +117,8 @@
       if (this.probe.supported) { note.hidden = true; $('audio-apps').hidden = false; $('audio-list-hint').hidden = false; }
       else {
         note.hidden = false;
-        note.textContent = this.probe.reason === 'missing' ? 'O ajudante de áudio por aplicativo não foi encontrado nesta instalação. A transmissão segue sem áudio do PC — o som do sistema nunca é usado.' : 'Este Windows não permite isolar o áudio por aplicativo (captura por processo indisponível neste build). A transmissão segue sem áudio do PC — o som do sistema nunca é usado.';
+        const detail = [this.probe.stage ? 'etapa ' + this.probe.stage : '', this.probe.hr || ''].filter(Boolean).join(', ');
+        note.textContent = this.probe.reason === 'missing' ? 'O ajudante de áudio por aplicativo não foi encontrado nesta instalação. A transmissão segue sem áudio do PC — o som do sistema nunca é usado.' : 'Este Windows não permite isolar o áudio por aplicativo (captura por processo indisponível neste build' + (detail ? ' — ' + detail : '') + '). A transmissão segue sem áudio do PC — o som do sistema nunca é usado.';
         $('audio-apps').hidden = true; $('audio-list-hint').hidden = true;
       }
       $('audio-stop-now').hidden = !this.capturing;

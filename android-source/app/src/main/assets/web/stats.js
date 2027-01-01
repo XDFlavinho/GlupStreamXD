@@ -12,6 +12,8 @@
       document.getElementById('copy-diagnostics').addEventListener('click', () => this.copyDiagnostics());
     }
     diagnosticsText() {
+      const probe = window.Glup?.app?.stream?.audio?.probe;
+      const probeLine = !probe ? 'aguardando verificação' : probe.supported ? 'suportada' + (probe.format ? ` (${probe.format.sampleRate} Hz, ${probe.format.channels} canais)` : '') : `indisponível (${probe.reason || 'motivo desconhecido'}${probe.stage ? ', etapa ' + probe.stage : ''}${probe.hr ? ', ' + probe.hr : ''})`;
       const lines = [
         'GlupStreamXD — diagnóstico',
         'Data: ' + new Date().toLocaleString('pt-BR'),
@@ -20,6 +22,7 @@
         'Envio agora: ' + rate(this.tx) + ' · Recebendo agora: ' + rate(this.rx),
         'Total enviado: ' + mb(this.totalTx) + ' · Total recebido: ' + mb(this.totalRx),
         'Áudio do aplicativo: ' + (document.getElementById('app-audio-label')?.textContent || '—'),
+        'Captura por aplicativo: ' + probeLine,
         'Conexões observadas: ' + this.rows.length
       ];
       this.rows.forEach((row, index) => {

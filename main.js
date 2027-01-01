@@ -325,8 +325,8 @@ else {
     ipcMain.handle('save-file', async (event, name, base64) => { if (!trusted(event) || typeof name !== 'string' || typeof base64 !== 'string' || base64.length > 5592408 || (base64.length % 4 !== 0 || !/^[A-Za-z0-9+/]*={0,2}$/.test(base64))) throw new Error('Arquivo invalido.'); const clean = name.replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').slice(0, 120) || 'anexo.bin'; const result = await dialog.showSaveDialog(win, { title: 'Salvar anexo', defaultPath: path.join(app.getPath('downloads'), clean) }); if (result.canceled || !result.filePath) return false; await fsp.writeFile(result.filePath, Buffer.from(base64, 'base64')); return true; });
     ipcMain.handle('save-apk', async event => {
       if (!trusted(event)) throw new Error('Origem invalida.');
-      const source = app.isPackaged ? path.join(process.resourcesPath, 'GlupStreamXD-Android.apk') : path.join(__dirname, 'android', 'GlupStreamXD-Android-2.2.0.apk');
-      const result = await dialog.showSaveDialog(win, { title: 'Salvar APK para instalar no celular', defaultPath: path.join(app.getPath('downloads'), 'GlupStreamXD-Android-2.2.0.apk'), filters: [{ name: 'Aplicativo Android', extensions: ['apk'] }] });
+      const source = app.isPackaged ? path.join(process.resourcesPath, 'GlupStreamXD-Android.apk') : path.join(__dirname, 'android', 'GlupStreamXD-Android-2.2.1.apk');
+      const result = await dialog.showSaveDialog(win, { title: 'Salvar APK para instalar no celular', defaultPath: path.join(app.getPath('downloads'), 'GlupStreamXD-Android-2.2.1.apk'), filters: [{ name: 'Aplicativo Android', extensions: ['apk'] }] });
       if (result.canceled || !result.filePath) return null;
       await fsp.copyFile(source, result.filePath); return true;
     });

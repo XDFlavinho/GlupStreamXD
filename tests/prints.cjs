@@ -29,6 +29,14 @@ async function size(client, width, height, zoom = 1) {
 }
 async function shot(client, name) {
   await client.page.waitForTimeout(300);
+  // Com um <dialog> modal aberto no meio da sessao, capturePage() pode omitir a camada superior
+  // (janela oculta redimensionada): nesse caso usa o screenshot da pagina (CDP), que inclui o dialogo.
+  const hasDialog = await client.page.evaluate(() => !!document.querySelector('dialog[open]'));
+  if (hasDialog) {
+    await client.page.screenshot({ path: path.join(out, name + '.png') });
+    console.log('SHOT ' + name);
+    return;
+  }
   // capturePage mostra exatamente o que a janela Electron renderiza (inclui zoom/DPI reais).
   const base64 = await client.app.evaluate(async ({ BrowserWindow }) => {
     const win = BrowserWindow.getAllWindows()[0];
@@ -169,12 +177,17 @@ async function closeDialogs(page) { await page.evaluate(() => { for (const dialo
     await host.page.locator('#stream-grid .stream-tile.focused .tile-focus').click();
     await wait(200);
 
-    // ---- F1: dialogo de audio por aplicativo (aviso honesto neste Windows) ----
+    // ---- F1: dialogo de audio por aplicativo (lista apps quando suportado; aviso honesto se nao) ----
     await host.page.evaluate(() => { document.getElementById('stream-panel').scrollTop = 0; });
     await host.page.click('#app-audio-button');
     await host.page.waitForSelector('#audio-dialog[open]');
-    await host.page.waitForFunction(() => document.getElementById('audio-unsupported').hidden === false, null, { timeout: 8000 });
-    await wait(400);
+    await host.page.waitForFunction(() => {
+      const note = document.getElementById('audio-unsupported'); const apps = document.getElementById('audio-apps');
+      if (!note || !apps) return false;
+      if (note.hidden === false) return true;
+      return apps.hidden === false && (document.querySelectorAll('#audio-apps .audio-app-row').length > 0 || apps.querySelector('.dialog-description'));
+    }, null, { timeout: 8000 });
+    await wait(500);
     await shot(host, 'T15-audio-aplicativo-1100x720-z100');
     await size(host, 820, 600, 1.25);
     await shot(host, 'T15-audio-aplicativo-820x600-z125');

@@ -175,8 +175,10 @@ class ActivationHandler : public IActivateAudioInterfaceCompletionHandler {
  public:
   HANDLE done = CreateEventW(nullptr, TRUE, FALSE, nullptr);
   HRESULT STDMETHODCALLTYPE QueryInterface(REFIID riid, void** ppv) override {
-    if (riid == __uuidof(IUnknown) || riid == __uuidof(IActivateAudioInterfaceCompletionHandler)) {
-      *ppv = static_cast<IActivateAudioInterfaceCompletionHandler*>(this);
+    // O Windows exige um callback "agil" (IAgileObject) para ActivateAudioInterfaceAsync.
+    // Sem isso a ativacao falha com E_ILLEGAL_METHOD_CALL (0x8000000E), inclusive no Windows 11.
+    if (riid == __uuidof(IUnknown) || riid == __uuidof(IActivateAudioInterfaceCompletionHandler) || riid == __uuidof(IAgileObject)) {
+      *ppv = static_cast<void*>(static_cast<IActivateAudioInterfaceCompletionHandler*>(this));
       AddRef();
       return S_OK;
     }
@@ -229,25 +231,22 @@ static HRESULT OpenProcessLoopback(DWORD pid, IAudioClient** outClient, CaptureF
   unknown->Release();
   if (FAILED(hr)) { if (stageOut) *stageOut = hr; return hr; }
 
-  WAVEFORMATEX* mix = nullptr;
-  hr = client->GetMixFormat(&mix);
-  if (FAILED(hr)) { client->Release(); if (stageOut) *stageOut = hr; return hr; }
+  // O cliente virtual de loopback por processo nao implementa GetMixFormat (retorna E_NOTIMPL).
+  // Usa um formato explicito (48 kHz, estereo, float 32 bits) e deixa o Windows converter.
+  WAVEFORMATEX mix = {};
+  mix.wFormatTag = WAVE_FORMAT_IEEE_FLOAT;
+  mix.nChannels = 2;
+  mix.nSamplesPerSec = 48000;
+  mix.wBitsPerSample = 32;
+  mix.nBlockAlign = (WORD)(mix.nChannels * mix.wBitsPerSample / 8);
+  mix.nAvgBytesPerSec = mix.nSamplesPerSec * mix.nBlockAlign;
+  mix.cbSize = 0;
+  formatOut = CaptureFormat{};
 
-  formatOut.sampleRate = mix->nSamplesPerSec;
-  formatOut.channels = mix->nChannels;
-  formatOut.bits = mix->wBitsPerSample;
-  formatOut.blockAlign = mix->nBlockAlign;
-  bool isFloat = false;
-  if (mix->wFormatTag == WAVE_FORMAT_IEEE_FLOAT) isFloat = true;
-  else if (mix->wFormatTag == WAVE_FORMAT_EXTENSIBLE && mix->cbSize >= 22) {
-    const WAVEFORMATEXTENSIBLE* ext = (const WAVEFORMATEXTENSIBLE*)mix;
-    isFloat = (ext->SubFormat.Data1 == WAVE_FORMAT_IEEE_FLOAT);
-  }
-  formatOut.isFloat = isFloat;
-
-  hr = client->Initialize(AUDCLNT_SHAREMODE_SHARED, AUDCLNT_STREAMFLAGS_LOOPBACK | AUDCLNT_STREAMFLAGS_EVENTCALLBACK, 200000, 0, mix, nullptr);
-  CoTaskMemFree(mix);
-  if (FAILED(hr)) { if (stageOut) *stageOut = hr; client->Release(); return hr; }
+  hr = client->Initialize(AUDCLNT_SHAREMODE_SHARED,
+      AUDCLNT_STREAMFLAGS_LOOPBACK | AUDCLNT_STREAMFLAGS_EVENTCALLBACK | AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM | AUDCLNT_STREAMFLAGS_SRC_DEFAULT_QUALITY,
+      200000, 0, &mix, nullptr);
+  if (FAILED(hr)) { client->Release(); return hr; }
   *outClient = client;
   return S_OK;
 }

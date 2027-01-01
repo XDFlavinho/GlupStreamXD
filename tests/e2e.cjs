@@ -1,6 +1,7 @@
 /* Teste ponta a ponta oculto (GLUP_TEST=1): duas instancias Electron reais.
    Cobre F2 (codigo curto + aprovacao), chat, F3 (transmissao dos dois lados + host parando),
-   F4 (arquivo grande em fluxo + SHA-256) e F1 (aviso honesto de audio nao suportado neste Windows). */
+   F4 (arquivo grande em fluxo + SHA-256) e F1 (audio por aplicativo: lista apps quando o
+   Windows suporta ou mostra o aviso honesto quando nao suporta). */
 const path = require('node:path');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -169,7 +170,7 @@ async function launch(name, base, downloads) {
       return 'texto exportado com mensagens; diagnostico sem senha/segredo/chat';
     });
 
-    await step('F1: audio por aplicativo avisa que este Windows nao suporta e nao usa som do sistema', async () => {
+    await step('F1: audio por aplicativo abre o dialogo e lista apps (ou avisa com honestidade se nao suportar)', async () => {
       for (const client of [host, guest]) {
         await client.page.click('#stream-tab');
         const label = await client.page.textContent('#app-audio-label');
@@ -177,10 +178,20 @@ async function launch(name, base, downloads) {
       }
       await host.page.click('#app-audio-button');
       await host.page.waitForSelector('#audio-dialog[open]');
+      await host.page.waitForFunction(() => Glup.app.stream.audio.probe.reason !== 'loading', null, { timeout: 10000 });
+      const probe = await host.page.evaluate(() => Glup.app.stream.audio.probe);
+      if (probe.supported) {
+        await host.page.waitForFunction(() => document.getElementById('audio-unsupported').hidden === true && document.getElementById('audio-apps').hidden === false, null, { timeout: 5000 });
+        await host.page.waitForFunction(() => document.querySelectorAll('#audio-apps .audio-app-row').length > 0 || document.querySelector('#audio-apps .dialog-description'), null, { timeout: 8000 });
+        const info = await host.page.evaluate(() => ({ names: [...document.querySelectorAll('#audio-apps .audio-app-row .audio-app-name')].map(n => n.textContent), empty: document.querySelector('#audio-apps .dialog-description')?.textContent || '', noteHidden: document.getElementById('audio-unsupported').hidden }));
+        if (!info.noteHidden) throw new Error('aviso de nao suportado visivel mesmo com captura suportada');
+        await host.page.click('#audio-dialog [data-close="audio-dialog"]');
+        return `suportado (${probe.format?.sampleRate || 48000} Hz, ${probe.format?.channels || 2} canais); ${info.names.length ? info.names.slice(0, 5).join(', ') : info.empty.trim().slice(0, 70)}`;
+      }
       const note = await host.page.textContent('#audio-unsupported');
       if (!note.includes('não permite isolar') && !note.includes('não foi encontrado')) throw new Error('aviso ausente: ' + note);
       await host.page.click('#audio-dialog [data-close="audio-dialog"]');
-      return note.trim().slice(0, 90);
+      return note.trim().slice(0, 110);
     });
 
     await step('F3: host transmite tela e convidado recebe video', async () => {

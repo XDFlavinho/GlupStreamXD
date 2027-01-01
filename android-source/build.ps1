@@ -50,7 +50,7 @@ if (!(Test-Path -LiteralPath $KeyStore)) {
     & (Join-Path $JavaHome 'bin/keytool.exe') -genkeypair -keystore $KeyStore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=Android Debug,O=GlupStreamXD,C=BR' -noprompt
     Check-Step 'gerar chave de desenvolvimento'
 }
-$apk = Join-Path $output 'GlupStreamXD-Android-2.2.0.apk'
+$apk = Join-Path $output 'GlupStreamXD-Android-2.2.1.apk'
 & (Join-Path $BuildTools 'apksigner.bat') sign --ks $KeyStore --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out $apk "$build/aligned.apk"
 Check-Step 'assinar APK'
 & (Join-Path $BuildTools 'apksigner.bat') verify --verbose $apk

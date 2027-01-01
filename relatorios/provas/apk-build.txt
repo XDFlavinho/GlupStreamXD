@@ -1,14 +1,11 @@
-powershell : warning: [options] source value 8 is obsolete and will be removed in a future release
-No linha:1 caractere:221
-+ ... 2-hotspot'; powershell -NoProfile -ExecutionPolicy Bypass -File andro ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (warning: [optio... future release:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
+Compilação do APK 2.2.1 — android-source\build.ps1
+Comando: powershell -NoProfile -ExecutionPolicy Bypass -File android-source\build.ps1 -JavaHome 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot' -BuildTools '%TEMP%\opencode\sdk36\bt\android-16' -PlatformJar '%TEMP%\opencode\sdk36\plat\android-36\android.jar'
+
+Saída (resumo):
+warning: [options] source value 8 is obsolete and will be removed in a future release
 warning: [options] target value 8 is obsolete and will be removed in a future release
 warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
-Note: C:\Users\Flavio\Documents\Aplicativo OtimizerXDFlavio\trabalho\GlupStreamXD-2.1.1\android-source\app\src\main\jav
-a\com\glupstreamxd\mobile\MainActivity.java uses or overrides a deprecated API.
+Note: ...MainActivity.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 3 warnings
 Verifies
@@ -19,4 +16,10 @@ Verified using v3.1 scheme (APK Signature Scheme v3.1): false
 Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
-APK pronto: C:\Users\Flavio\Documents\Aplicativo OtimizerXDFlavio\trabalho\GlupStreamXD-2.1.1\android-source\dist\GlupStreamXD-Android-2.2.0.apk
+APK pronto: android-source\dist\GlupStreamXD-Android-2.2.1.apk
+
+APK copiado para android\GlupStreamXD-Android-2.2.1.apk:
+- 252.069 bytes
+- SHA-256 5E463ED8202B409F164337833B39EF5884975D206C21E1F357605E3EF8146AB9
+- Manifest: versionCode 6, versionName 2.2.1 (minSdk 26, targetSdk 36)
+- Assets web conferidos dentro do APK (ZipArchive): assets/web/index.html (27.910 bytes), updates.js (2.225), audio.js (16.829), stats.js (10.551) e voice.js (7.950) idênticos aos de android-source\app\src\main\assets\web (que são cópias do renderer, com data-mobile="true" no index.html do Android).

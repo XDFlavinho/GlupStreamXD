@@ -1,0 +1,8 @@
+PASS sala conectada com microfones falsos ÔÇö #2490
+PASS host entra na voz primeiro, convidado depois: os dois ouvem (dois sentidos) ÔÇö host rms=0.0949 amostras=72480; convidado energia=0.2956
+PASS convidado sai da voz: host fecha a chamada e remove a ancora ÔÇö limpo no host e no convidado
+PASS convidado volta para a voz: nova chamada conecta e os dois continuam se ouvindo ÔÇö host rms=0.0943; convidado energia=0.3612
+PASS convidado entra primeiro (host ainda fora da voz) e host entra depois: os dois se ouvem ÔÇö host rms=0.0905; convidado energia=0.3809
+PASS sem erros de pagina nas duas janelas ÔÇö nenhum
+
+RESULTADO: 6/6 passaram

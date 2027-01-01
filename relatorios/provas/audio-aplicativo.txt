@@ -1,0 +1,48 @@
+Áudio por aplicativo — provas locais (Windows 10 22H2 build 19045, 01/01/2027)
+
+Helper corrigido: native\audio-helper.exe — 225.792 bytes
+SHA-256 EC24655483A2376F978325B2706A766685A398205FD6356157CF751C94B18024
+Causa raiz do erro "Este Windows não permite isolar o áudio por aplicativo":
+- ActivationHandler::QueryInterface não respondia IAgileObject -> E_ILLEGAL_METHOD_CALL (0x8000000E) no Win10 e no Win11;
+- OpenProcessLoopback chamava GetMixFormat -> E_NOTIMPL (0x80004001) no loopback por processo.
+Correção: QueryInterface aceita IAgileObject e a inicialização usa WAVEFORMATEX fixo
+(48 kHz, 2 canais, WAVE_FORMAT_IEEE_FLOAT, 32 bits) com
+LOOPBACK | EVENTCALLBACK | AUTOCONVERTPCM | SRC_DEFAULT_QUALITY.
+
+1) probe (helper final, executado no Windows 10 19045)
+   $ native\audio-helper.exe probe
+   {"supported":true,"sampleRate":48000,"channels":2,"bits":32,"float":true}
+   exit=0
+
+2) watch (lista de apps com sessão de áudio e nível ao vivo)
+   Apps observados: Discord (peak 0.4883), ffplay (peak 0.4883), Electron, Node.js, OpenCode...
+   O diálogo "Áudio do aplicativo" passou a desenhar a lista assim que o watch responde
+   (renderApps() no evento de apps); o aviso de não suportado fica oculto.
+
+3) captura isolada por processo (capture --pid)
+   Dois players ffplay simultâneos: um tocando tom de 440 Hz (tom440.wav) e outro tom de 1000 Hz (tom1000.wav).
+   - capture --pid do processo do tom de 440 Hz: só 440 Hz no espectro; 0 nos demais bins medidos.
+   - capture --pid do processo do tom de 1000 Hz: só 1000 Hz no espectro; 0 nos demais bins medidos.
+
+4) Transmissão PC -> PC (duas instâncias Electron reais, sala P2P; host com ffplay tocando 440 Hz)
+   [Provas obtidas na revisão 2.2.0 e mantidas válidas na 2.2.1: native/audio-helper.exe não mudou
+   (mesmo SHA-256 EC246554...18024) e o código de áudio/voz não foi alterado no bump 2.2.0 -> 2.2.1.]
+   Saída do teste (app_audio_diag.cjs):
+   PROBE {"supported":true,"format":{"sampleRate":48000,"channels":2,"bits":32,"float":true}}
+   LABEL Áudio do aplicativo: ffplay
+   SELECTED {"name":"ffplay","matched":true,"pid":14648,"rootPid":14648}
+   HOST AUDIO STATE {"capturing":true,"active":true,"level":0.53790283203125,"format":{"sr":48000,"ch":2,"bits":32,"float":true,"blockAlign":8},"track":{"kind":"audio","readyState":"live","enabled":true,"settings":{"channelCount":2,"deviceId":"WebAudio-...","latency":0.01,"sampleRate":48000,"sampleSize":16}},"state":"Capturando somente este aplicativo","alert":null}
+   GUEST TILE {"video":{"width":960,"height":540,"muted":true,"paused":false,"volume":1,"readyState":4},"tracks":[{"kind":"audio","readyState":"live","enabled":true,"muted":false},{"kind":"video","readyState":"live","enabled":true,"muted":false}],"stats":{"7a3272f4":[{"type":"inbound-rtp","kind":"audio","bytesReceived":50368,"totalSamplesReceived":199200,"audioLevel":0,"packetsReceived":208},{"type":"inbound-rtp","kind":"video","bytesReceived":187736,"packetsReceived":250}]},"spectrumDb":{"440Hz":-31.5,"1000Hz":-85.4}}
+   HOST STREAM OUT {"7a3272f4":[{"type":"outbound-rtp","kind":"audio","bytesSent":54706},{"type":"outbound-rtp","kind":"video","bytesSent":241606},{"type":"media-source","kind":"audio","audioLevel":0.5379192480239265,"totalAudioEnergy":1.4120627328857696},{"type":"media-source","kind":"video"}]}
+   LOGS []
+   Leitura: o convidado recebeu 199.200 amostras de áudio (50.368 bytes) e o espectro do áudio recebido
+   tem o pico em 440 Hz (-31,5 dB) contra o piso em 1000 Hz (-85,4 dB): saiu só o som do app escolhido.
+   (O elemento <video> do tile fica mudo até clicar em "Ativar som", por política de autoplay; a trilha de
+   áudio está viva na stream e o espectro foi medido a partir dela via WebAudio.)
+
+Observações honestas:
+- O teste de captura toca um tom de verdade nos alto-falantes (ffplay precisa de uma sessão de áudio real);
+  use volume baixo. Nada disso é executado pelos testes automáticos npm test / test:e2e / test:voice.
+- Ainda não testado: Discord real, troca de app durante transmissão ao vivo, microfones/amigos reais e Windows 11 físico.
+- O caminho "sem suporte" (aviso honesto, transmissão sem áudio do PC, sem loopback do sistema) foi validado
+  numa execução anterior com o helper antigo (probe -> 0x8000000E) e continua coberto pelo teste E2E.

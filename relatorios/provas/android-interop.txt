@@ -1,7 +1,7 @@
 SHOT A03-android-tela-inicial (Android)
-PASS Android (APK 2.2.0) aberto no emulador com versao 2.2.0 ÔÇö V2.2.0 ┬À 393x778 ┬À Android real (ecko) Version/4.0 Chrome/133.0.6943.137 Mobile Safari/537.36)
+PASS Android (APK 2.2.1) aberto no emulador com versao 2.2.1 ÔÇö V2.2.1 ┬À 393x778 ┬À Android real (ecko) Version/4.0 Chrome/133.0.6943.137 Mobile Safari/537.36)
 SHOT H01-pc-qr-code (PC)
-PASS PC host cria sala em primeiro plano e mostra QR Code ÔÇö sala #1420 ┬À QR glupstreamxd://glup-1420
+PASS PC host cria sala em primeiro plano e mostra QR Code ÔÇö sala #5102 ┬À QR glupstreamxd://glup-5102
 SHOT A04-android-aguardando-aprovacao (Android)
 SHOT H02-pc-pedido-do-android (PC)
 SHOT A05-android-conectado (Android)
@@ -9,13 +9,13 @@ PASS Android entra com o codigo curto e PC recebe o pedido com nome ÔÇö conec
 SHOT A06-android-chat-resposta-reacao (Android)
 SHOT H03-pc-chat-com-android (PC)
 PASS chat PC <-> Android com resposta citada e reacao ÔÇö mensagem, citacao e reacao ­ƒÆ£ sincronizadas
-PASS Android copia codigo/convite/diagnostico e exporta a conversa em .txt ÔÇö /sdcard/Download/glup-conversa-2027-01-01-22-05-00.txt (333 caracteres, com as mensagens da sessao)
+PASS Android copia codigo/convite/diagnostico e exporta a conversa em .txt ÔÇö /sdcard/Download/glup-conversa-2027-01-01-23-47-03.txt (333 caracteres, com as mensagens da sessao)
 SHOT A07-android-tema-brand (Android)
 PASS temas no Android: aplica Roxo & Creme e escuro de volta ÔÇö 10 temas disponiveis tambem no APK
 SHOT A08-android-recebendo-transmissao (Android)
-PASS PC transmite tela e o Android recebe video ao vivo ÔÇö video recebido no WebView do APK: 480x270 tracks=video
+PASS PC transmite tela e o Android recebe video ao vivo ÔÇö video recebido no WebView do APK: 320x180 tracks=video
 PASS Android sai e PC continua na sala ÔÇö PC segue na sala: waiting ┬À membros=1
 PASS sem erros de pagina no PC ÔÇö nenhum
 
 RESULTADO: 9/9 passaram
-CAPTURAS: C:\Users\Flavio\Documents\Aplicativo OtimizerXDFlavio\trabalho\GlupStreamXD-2.1.1\relatorios\prints\android-2.2.0
+CAPTURAS: C:\Users\Flavio\Documents\Aplicativo OtimizerXDFlavio\trabalho\GlupStreamXD-2.1.1\relatorios\prints\android-2.2.1

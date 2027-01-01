@@ -1,4 +1,4 @@
-/* Teste real Android x Windows: APK 2.2.0 rodando no emulador oficial (WebView) + GlupStreamXD 2.2.0 no PC.
+/* Teste real Android x Windows: APK 2.2.1 rodando no emulador oficial (WebView) + GlupStreamXD 2.2.1 no PC.
    Conecta ao WebView por CDP direto (adb forward + WebSocket), sem Playwright no Android, e abre o PC em primeiro plano.
    Pre-requisito: emulador ligado com o app aberto. Uso: node tests/android-interop.cjs */
 const path = require('node:path');
@@ -7,7 +7,7 @@ const os = require('node:os');
 const { execFileSync } = require('node:child_process');
 const { _electron } = require('playwright');
 const root = path.join(__dirname, '..');
-const out = path.join(root, 'relatorios', 'prints', 'android-2.2.0');
+const out = path.join(root, 'relatorios', 'prints', 'android-2.2.1');
 fs.mkdirSync(out, { recursive: true });
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 const results = [];
@@ -94,10 +94,11 @@ async function shot(page, name) {
   await host.waitForLoadState('domcontentloaded');
   let code = '';
   try {
-    await step('Android (APK 2.2.0) aberto no emulador com versao 2.2.0', async () => {
+    await step('Android (APK 2.2.1) aberto no emulador com versao 2.2.1', async () => {
       await android.wait(`!!(window.Glup && Glup.app && document.querySelector('.version'))`, 15000);
+      await wait(700); // join.js abre o boas-vindas 350 ms depois de iniciar; espera para nao pular o preenchimento do nome
       const info = await android.eval(`({ version: document.querySelector('.version')?.textContent, mobile: document.documentElement.dataset.mobile, size: innerWidth + 'x' + innerHeight, ua: /Android/.test(navigator.userAgent), uaText: navigator.userAgent.slice(-60), welcome: document.getElementById('welcome-dialog').open })`);
-      if (info.version !== '2.2.0') throw new Error('versao no WebView: ' + info.version);
+      if (info.version !== '2.2.1') throw new Error('versao no WebView: ' + info.version);
       if (!info.mobile || !info.ua) throw new Error('nao parece o layout Android: ' + JSON.stringify(info));
       if (info.welcome) {
         await android.fill('#welcome-name', 'Android Emulador');
