@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/XDFlavinho/ofertas-xd-flavio/main/icon-512.png" alt="GlupStreamXD" width="180">
+  <img src="https://raw.githubusercontent.com/XDFlavinho/GlupStreamXD/master/assets/icon.png" alt="GlupStreamXD" width="180">
 </p>
 
 <h1 align="center">GlupStreamXD</h1>
