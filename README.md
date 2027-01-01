@@ -1,3 +1,43 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/XDFlavinho/ofertas-xd-flavio/main/icon-512.png" alt="GlupStreamXD" width="180">
+</p>
+
+<h1 align="center">GlupStreamXD</h1>
+
+<p align="center">Transmita a tela do seu PC para até 10 espectadores, com chat, figurinhas e voz, sem cadastro.</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Electron-47848F?style=for-the-badge&logo=electron&logoColor=white" alt="Electron">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/WebRTC-333333?style=for-the-badge&logo=webrtc&logoColor=white" alt="WebRTC">
+  <img src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=black" alt="Android">
+</p>
+
+---
+
+## Sobre o projeto
+
+Transmita a tela do seu PC para até 10 espectadores, com chat, figurinhas e voz, sem cadastro.
+
+Este projeto foi criado por Flavio, do XD-Flavio e da InfoTec EF. A ideia é simples: resolver problema de verdade, de forma prática, rápida e sem complicação.
+
+## Funcionalidades
+
+- Compartilhamento de tela do PC para até 10 espectadores
+- Chat com perfis, figurinhas, GIFs e emojis
+- Voz ao vivo e mensagens de áudio
+- Envio de arquivos entre os participantes
+- Aplicativo Android para assistir
+- Sem cadastro e sem servidor dedicado próprio
+
+## Tecnologias usadas
+
+Electron + HTML/CSS/JavaScript puro + PeerJS/WebRTC no Windows; contêiner Java com WebView no Android.
+
+---
+
+## Documentação do projeto
+
 # GlupStreamXD 2.1.1 — Windows e Android
 
 Chat com perfis e figurinhas, compartilhamento de tela para **até 10 espectadores além do host**, ajuda, apoio e estatísticas. Electron + HTML/CSS/JavaScript puro + PeerJS. Sem cadastro ou servidor dedicado próprio.
@@ -73,3 +113,30 @@ Referências: [PeerJS](https://peerjs.com/client/api/peer), [WebRTC Statistics](
 ## Correção de figurinhas
 
 Atualize o anfitrião e todos os participantes para 2.0.1. A transmissão de imagens usa fragmentação automática e não encerra a sala por erro de tamanho. Consulte CORRECOES-2.0.1.md para a validação e limitações.
+
+---
+
+## Quem fez
+
+Sou Flavio, criador do canal XD-Flavio e da InfoTec EF, de Patrocínio Paulista/SP. Trabalho com informática, manutenção de computadores e criação de ferramentas simples pro dia a dia. Meus projetos nascem da minha própria necessidade: fazer mais com pouco, sem gastar dinheiro à toa e sem enrolação. Se funciona pra mim, pode funcionar pra você também.
+
+## Minhas redes
+
+<p>
+  <a href="https://www.youtube.com/@xd-flavio"><img src="https://img.shields.io/badge/YouTube-XD--Flavio-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube XD-Flavio"></a>
+  <a href="https://www.instagram.com/_xd_flavio_"><img src="https://img.shields.io/badge/Instagram-@_xd__flavio_-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
+  <a href="https://www.tiktok.com/@xdflavio"><img src="https://img.shields.io/badge/TikTok-@xdflavio-000000?style=for-the-badge&logo=tiktok&logoColor=white" alt="TikTok"></a>
+  <a href="https://www.facebook.com/infotecef"><img src="https://img.shields.io/badge/Facebook-InfoTec_EF-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook InfoTec EF"></a>
+  <a href="https://github.com/XDFlavinho"><img src="https://img.shields.io/badge/GitHub-XDFlavinho-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
+</p>
+
+- **Canal:** [XD-Flavio no YouTube](https://www.youtube.com/@xd-flavio)
+- **Instagram:** [@_xd_flavio_](https://www.instagram.com/_xd_flavio_)
+- **TikTok:** [@xdflavio](https://www.tiktok.com/@xdflavio)
+- **Facebook:** [InfoTec EF](https://www.facebook.com/infotecef)
+- **Site de ofertas:** [Achadinhos XD-Flavio](https://achadinhos-xdflavio.pages.dev/)
+- **Site de serviços:** [InfoTec EF](https://infotec-ef.pages.dev/)
+
+---
+
+<p align="center">Feito por Flavio — XD-Flavio / InfoTec EF</p>
