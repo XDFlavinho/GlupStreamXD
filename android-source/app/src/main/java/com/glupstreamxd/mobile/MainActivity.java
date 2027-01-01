@@ -5,12 +5,16 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.util.Base64;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
@@ -27,7 +31,10 @@ import android.webkit.WebViewClient;
 import android.webkit.ValueCallback;
 import android.widget.FrameLayout;
 import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.util.Collections;
 import org.json.JSONObject;
 
@@ -43,6 +50,8 @@ public class MainActivity extends Activity {
     private boolean ready;
     private ValueCallback<Uri[]> imagePicker;
     private static final String PIX = "00020126360014br.gov.bcb.pix0114+55169940941255204000053039865802BR5910F3D_STUDIO6009Sao Paulo610901227-20062240520daqr11985267866003686304367B";
+    private static final String PAYPAL = "https://www.paypal.com/donate/?business=VADDFNG6AF3D8&no_recurring=0&item_name=Obrigado+pela+sua+ajuda&currency_code=BRL";
+    private static final String RELEASES = "https://github.com/XDFlavinho/GlupStreamXD/releases/latest";
 
     @Override @SuppressLint("SetJavaScriptEnabled")
     public void onCreate(Bundle state) {
@@ -127,7 +136,7 @@ public class MainActivity extends Activity {
     }
     private void readInvite(Intent intent) {
         String link = intent == null || intent.getData() == null ? "" : intent.getData().toString();
-        if (link.matches("(?i)^glupstreamxd://glup-[a-z0-9]{6,32}/?$")) pendingInvite = link.toLowerCase(java.util.Locale.ROOT);
+        if (link.matches("(?i)^glupstreamxd://glup-[a-z0-9]{4,32}/?$")) pendingInvite = link.toLowerCase(java.util.Locale.ROOT);
     }
     private void deliverInvite() {
         if (!ready || pendingInvite == null) return;
@@ -158,15 +167,46 @@ public class MainActivity extends Activity {
     }
     /** A página é local, não pode navegar e não aceita frames ou scripts externos. */
     private final class NativeBridge {
-        @JavascriptInterface public void copy(String id) {
-            if (id == null || !(id.matches("^(glupstreamxd://)?glup-[a-z0-9]{6,32}$") || PIX.equals(id))) return;
-            runOnUiThread(() -> ((ClipboardManager)getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Sala GlupStreamXD", id)));
+        @JavascriptInterface public boolean copy(String value) {
+            // Código curto (#NNNN), ID/convite, Pix e textos curtos (diagnóstico) são válidos.
+            if (value == null || value.isEmpty() || value.length() > 8000 || value.indexOf('\0') >= 0) return false;
+            runOnUiThread(() -> { try { ((ClipboardManager)getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("GlupStreamXD", value)); } catch (RuntimeException ignored) {} });
+            return true;
         }
-        @JavascriptInterface public void openLivePix() {
-            runOnUiThread(() -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://livepix.gg/xdflaviooo"))); } catch (android.content.ActivityNotFoundException exception) { new AlertDialog.Builder(MainActivity.this).setMessage("Instale um navegador para abrir o LivePix.").setPositiveButton("OK", null).show(); } });
+        /** Salva o texto exportado em Downloads (Android 10+) ou na pasta do app (Android 8/9). */
+        @JavascriptInterface public boolean saveFile(String name, String data) {
+            if (name == null || data == null || data.length() > 8000000) return false;
+            String safe = name.replaceAll("[^A-Za-z0-9._-]", "_");
+            if (safe.isEmpty() || safe.length() > 80) return false;
+            try {
+                byte[] bytes = Base64.decode(data, Base64.DEFAULT);
+                if (Build.VERSION.SDK_INT >= 29) {
+                    ContentValues values = new ContentValues();
+                    values.put(MediaStore.MediaColumns.DISPLAY_NAME, safe);
+                    values.put(MediaStore.MediaColumns.MIME_TYPE, "text/plain");
+                    values.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                    Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+                    if (uri == null) return false;
+                    try (OutputStream stream = getContentResolver().openOutputStream(uri)) {
+                        if (stream == null) return false;
+                        stream.write(bytes);
+                    }
+                } else {
+                    File dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+                    if (dir == null || (!dir.exists() && !dir.mkdirs())) return false;
+                    try (FileOutputStream stream = new FileOutputStream(new File(dir, safe))) { stream.write(bytes); }
+                }
+                return true;
+            } catch (Exception exception) { return false; }
         }
+        @JavascriptInterface public void openLivePix() { openExternal("https://livepix.gg/xdflaviooo", "LivePix"); }
+        @JavascriptInterface public void openPayPal() { openExternal(PAYPAL, "PayPal"); }
+        @JavascriptInterface public void openReleases() { openExternal(RELEASES, "GitHub"); }
         @JavascriptInterface public void keepAwake(boolean active) {
             runOnUiThread(() -> { if (active) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); });
         }
+    }
+    private void openExternal(String url, String label) {
+        runOnUiThread(() -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (android.content.ActivityNotFoundException exception) { new AlertDialog.Builder(MainActivity.this).setMessage("Instale um navegador para abrir o " + label + ".").setPositiveButton("OK", null).show(); } });
     }
 }

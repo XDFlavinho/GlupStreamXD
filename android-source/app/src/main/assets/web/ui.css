@@ -1,0 +1,315 @@
+/* Estilos das funcoes F1-F5 e correcoes de layout (C1). Carregado depois de style.css. */
+
+/* ---------- F2: codigo curto e pedido de entrada ---------- */
+.room-code-hint{display:block;font-size:10px;line-height:1.5;color:var(--muted);margin:-6px 0 12px;overflow-wrap:anywhere}
+.invitation strong{overflow-wrap:anywhere}
+.pending-box{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding:12px;border:1px dashed #fbe3c155;border-radius:10px;background:#441c5a66;font-size:11px;line-height:1.5;color:#fbe3c1}
+.pending-box button{font-size:11px;padding:8px}
+.join-request-preview{display:flex;align-items:center;gap:12px;margin:16px 0;padding:14px;border:1px solid var(--border);border-radius:12px;background:#171717}
+.join-request-preview .avatar{width:52px;height:52px;font-size:20px;border-radius:14px}
+.join-request-preview strong{display:block;font-size:15px;overflow-wrap:anywhere}
+.join-request-preview small{color:var(--muted);font-size:11px}
+.dialog-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:16px}
+#join-request-dialog{width:min(440px,92vw)}
+
+/* ---------- F3: grade de transmissões ---------- */
+#stream-panel{gap:12px}
+#stream-alert,.stream-alert{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border:1px solid #fbe3c155;background:#441c5a;color:#fbe3c1;border-radius:10px;font-size:11px;line-height:1.55}
+#stream-alert span{flex:1;min-width:180px}
+#stream-alert button{font-size:11px;padding:7px 10px}
+.stream-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;align-content:start;flex:1;min-height:0;overflow-y:auto;padding-right:2px}
+.stream-grid.focus-mode{grid-template-columns:minmax(0,1fr);overflow:hidden}
+.stream-grid.focus-mode .stream-tile{display:none}
+.stream-grid.focus-mode .stream-tile.focused{display:flex;min-height:0;height:100%}
+.stream-tile{display:flex;flex-direction:column;min-width:0;background:#111;border:1px solid #333;border-radius:12px;overflow:hidden}
+.stream-tile.focused{border-color:#fbe3c1}
+.stream-media{position:relative;background:#050505;aspect-ratio:16/9;min-height:120px;display:flex;align-items:center;justify-content:center}
+.stream-grid:not(.focus-mode) .stream-media{aspect-ratio:auto;height:auto}
+.stream-tile:not(.focused) .stream-media{aspect-ratio:16/9}
+.stream-grid.focus-mode .stream-media{flex:1;min-height:0;aspect-ratio:auto}
+.stream-tile video{width:100%;height:100%;object-fit:contain;background:#050505;display:block}
+.stream-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;color:#9a9a9a;font-size:12px;background:#0c0c0c}
+.tile-sound{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;background:#441c5a;border-color:#fbe3c1;color:#fbe3c1;font-size:12px;padding:9px 14px}
+.stream-tile-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-top:1px solid #262626;background:#161616}
+.stream-owner{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 130px}
+.stream-owner .avatar{width:26px;height:26px;border-radius:8px;font-size:11px}
+.stream-owner strong{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.stream-owner small{display:block;font-size:9px;color:var(--muted)}
+.stream-tile-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.tile-btn{font-size:10px;padding:6px 8px;min-height:30px}
+.tile-btn.danger{background:#ef4444;border-color:#ef4444;color:#fff}
+.tile-volume{width:72px!important;padding:0!important;height:22px;accent-color:#fbe3c1;background:none!important;border:0!important}
+.stream-tile-actions input[type=range]{margin:0}
+.app-audio-button{max-width:100%;font-size:11px;padding:9px 11px;text-align:left;white-space:normal;line-height:1.35}
+.app-audio-button span{overflow-wrap:anywhere}
+.app-audio-now{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:10px;background:#171717}
+.app-audio-now[hidden]{display:none!important}
+.app-audio-now img{width:28px;height:28px;border-radius:6px;object-fit:contain;background:#0e0e0e}
+.app-audio-text{flex:1 1 140px;min-width:0}
+.app-audio-text strong{display:block;font-size:12px;overflow-wrap:anywhere}
+.app-audio-text span{display:block;font-size:10px;color:var(--muted);line-height:1.4}
+.app-audio-text span.warn{color:#fbe3c1}
+.app-audio-now meter{width:100px;height:16px;flex:0 0 auto}
+.gain-label{display:flex;align-items:center;gap:6px;margin:0;font-size:10px;color:var(--muted)}
+.gain-label input[type=range]{width:78px;accent-color:#fbe3c1;background:none;border:0;padding:0}
+.app-audio-now button{font-size:10px;padding:6px 8px;min-height:30px}
+#audio-dialog{width:min(560px,94vw)}
+.audio-dialog-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.audio-dialog-actions button{font-size:11px;padding:8px 11px}
+.audio-apps{display:flex;flex-direction:column;gap:8px;margin-top:12px;max-height:46vh;overflow-y:auto}
+.audio-app-row{display:flex;align-items:center;gap:10px;width:100%;padding:10px;justify-content:flex-start;text-align:left;background:#171717}
+.audio-app-row.selected{border-color:#fbe3c1;background:#441c5a}
+.audio-app-row img{width:28px;height:28px;border-radius:6px;object-fit:contain;flex-shrink:0}
+.audio-app-text{flex:1;min-width:0}
+.audio-app-name{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audio-app-text small{display:block;font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audio-app-row meter{width:86px;height:14px;flex-shrink:0}
+.source-audio-note{font-size:11px;line-height:1.6;color:#fbe3c1;background:#441c5a;border:1px solid #fbe3c155;border-radius:8px;padding:9px 11px}
+
+/* ---------- F4: transferências grandes ---------- */
+.transfer-list{display:flex;flex-direction:column;gap:8px;margin:8px 0;max-height:190px;overflow-y:auto;flex-shrink:0}
+.transfer-card{border:1px solid #333;border-radius:10px;background:#161616;padding:9px 10px}
+.transfer-card.ok{border-color:#1f6f43}
+.transfer-card.warn{border-color:#fbe3c155}
+.transfer-card.bad{border-color:#7f2d36}
+.transfer-top{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.transfer-top strong{font-size:11px;overflow-wrap:anywhere;min-width:0}
+.transfer-pct{font-size:11px;color:#fbe3c1;font-weight:700;flex-shrink:0}
+.transfer-sub{display:block;font-size:10px;color:var(--muted);margin:2px 0 6px;overflow-wrap:anywhere}
+.transfer-card progress{width:100%;height:6px;accent-color:#fbe3c1;display:block}
+.transfer-bottom{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.transfer-meta{flex:1;min-width:130px;font-size:10px;color:#bbb;line-height:1.45;overflow-wrap:anywhere}
+.transfer-action{font-size:10px;padding:5px 8px;min-height:28px}
+#send-file-dialog,#incoming-file-dialog{width:min(520px,94vw)}
+#send-file-form{display:flex;flex-direction:column;gap:4px}
+#send-file-info{font-size:11px;margin:4px 0 10px;overflow-wrap:anywhere}
+#send-file-recipient{margin-bottom:6px}
+#incoming-sender{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:12px}
+#incoming-sender strong{display:block}
+#incoming-sender small{color:var(--muted);font-size:11px}
+.incoming-file-info{padding:11px;border:1px solid var(--border);border-radius:10px;background:#171717;font-size:12px;overflow-wrap:anywhere}
+.incoming-destination{margin:10px 0 0;font-size:11px;color:#bbb;line-height:1.6;overflow-wrap:anywhere}
+#incoming-space{margin-top:10px}
+#incoming-file-dialog .dialog-actions{justify-content:flex-start}
+.drop-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#0b0716e6;backdrop-filter:blur(3px)}
+.drop-overlay>div{display:flex;flex-direction:column;align-items:center;gap:10px;padding:30px 40px;border:2px dashed #fbe3c1;border-radius:18px;background:#441c5a;text-align:center;max-width:90vw}
+.drop-overlay svg{width:38px;height:38px;color:#fbe3c1}
+.drop-overlay strong{font-size:17px}
+.drop-overlay span{font-size:12px;color:#fbe3c1cc}
+
+/* ---------- F5: tela inicial "Como funciona" ---------- */
+#welcome-dialog{width:min(640px,94vw)}
+.welcome-dialog h2{margin-bottom:6px}
+.welcome-steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.welcome-steps>div{display:flex;gap:9px;padding:10px;border:1px solid #333;border-radius:10px;background:#171717}
+.welcome-steps span{display:grid;place-items:center;flex-shrink:0;width:24px;height:24px;border-radius:50%;background:#441c5a;color:#fbe3c1;font-weight:700;font-size:11px}
+.welcome-steps p{margin:0;font-size:11px;line-height:1.55;color:#bbb}
+.welcome-steps strong{color:#eee}
+.welcome-steps code{font-family:Consolas,monospace;background:#441c5a;color:#fbe3c1;border-radius:4px;padding:1px 4px;font-size:10px}
+.welcome-profile{border-top:1px solid var(--border);padding-top:12px}
+.welcome-profile h3{font-size:13px;margin:0 0 4px}
+.profile-row{display:flex;gap:14px;align-items:flex-start;margin-top:8px}
+#welcome-preview .avatar{width:64px;height:64px;font-size:24px;border-radius:50%}
+.profile-fields{flex:1;min-width:0;display:flex;flex-direction:column}
+.profile-fields label{font-size:11px}
+.profile-fields input:not([type=file]){margin-bottom:8px}
+.profile-fields .file-button{margin:0 0 6px;padding:9px 10px}
+.profile-fields .file-button input{display:none}
+.profile-fields button{font-size:11px;padding:7px 10px;align-self:flex-start}
+#welcome-save{width:100%;margin-top:12px}
+#welcome-preview .avatar img{border-radius:50%;object-fit:cover}
+#people-list .avatar, .message .avatar, .person .avatar{border-radius:50%;overflow:hidden}
+.avatar{overflow:hidden}
+
+/* ---------- Ajustes de responsividade (C1) ---------- */
+@media(max-width:1100px){
+  .stream-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .stream-controls button{margin-left:0}
+}
+@media(max-width:760px){
+  .welcome-steps{grid-template-columns:1fr}
+  .stream-grid{grid-template-columns:1fr}
+  .stream-tile-actions{justify-content:flex-start;margin-left:34px}
+  .stream-tile-bar{padding:8px}
+  .stream-controls{gap:6px}
+  .stream-controls label{flex:1 1 28%}
+  .stream-controls select{width:100%}
+  #app-audio-button,#start-stream,#stop-stream{width:100%}
+  .app-audio-button{margin-left:0!important}
+  .app-audio-now{margin-top:8px}
+  .transfer-list{max-height:150px}
+  .pending-box button{min-height:40px}
+  .dialog-actions{justify-content:stretch}
+  .dialog-actions button{flex:1 1 120px;min-height:42px}
+  .audio-app-row{padding:9px}
+  .tile-btn{min-height:36px;padding:7px 9px}
+  #stream-dialog{max-height:88dvh}
+}
+@media(max-height:640px) and (min-width:761px){
+  .welcome-steps{grid-template-columns:1fr 1fr}
+  #welcome-dialog{max-height:92vh;padding:16px 20px}
+  .welcome-steps{margin:8px 0}
+  .welcome-steps>div{padding:7px 9px}
+  .welcome-profile{padding-top:8px}
+}
+/* ---------- C1: ajustes finos de tela pequena / zoom / celular ---------- */
+/* Enquanto o convidado aguarda aprovacao, mostra so o cartao de espera. */
+body.pending-join .connect-card > :not(#pending-box){display:none}
+body.pending-join #pending-box{margin-top:0}
+body.pending-join #pending-box button{width:100%;min-height:42px}
+
+/* "Como funciona": cabe sem rolagem em 820x600 (100/125%) e no celular. */
+html[data-mobile=true] .welcome-steps{gap:6px;margin:10px 0}
+html[data-mobile=true] .welcome-steps>div{padding:8px 9px}
+html[data-mobile=true] .welcome-steps p{font-size:10.5px;line-height:1.45}
+html[data-mobile=true] .welcome-profile{padding-top:10px}
+html[data-mobile=true] .profile-row{margin-top:6px;gap:10px}
+html[data-mobile=true] #welcome-preview .avatar{width:54px;height:54px;font-size:20px}
+html[data-mobile=true] .profile-fields input:not([type=file]){margin-bottom:6px;padding:9px 12px;font-size:14px}
+html[data-mobile=true] .profile-fields .file-button{padding:8px 10px;margin-bottom:4px}
+html[data-mobile=true] #welcome-save{margin-top:9px;min-height:44px}
+@media(max-width:760px){
+  #welcome-dialog{padding:14px}
+  #welcome-dialog h2{margin:0 0 2px;font-size:19px}
+  #welcome-dialog .dialog-description{font-size:11px;line-height:1.45;margin:0}
+  #welcome-dialog .welcome-profile h3{font-size:12px}
+}
+/* Altura curta (zoom 125/150% em 820x600 ou paisagem): passos em 2 colunas e menos respiro. */
+@media(max-height:640px){
+  .welcome-steps{grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+  .welcome-steps>div{padding:6px 8px;gap:7px}
+  .welcome-steps p{font-size:10px;line-height:1.4}
+  .welcome-steps span{width:20px;height:20px;font-size:10px}
+  #welcome-dialog{max-height:94vh;padding:14px 16px}
+  #welcome-dialog h2{font-size:18px;margin:0 0 2px}
+  #welcome-dialog .dialog-description{font-size:11px}
+  .welcome-profile{padding-top:8px}
+  .welcome-profile h3{font-size:12px;margin-bottom:2px}
+  .profile-row{margin-top:4px;gap:10px}
+  #welcome-preview .avatar{width:48px;height:48px;font-size:18px}
+  .profile-fields input:not([type=file]){margin-bottom:5px;padding:8px 11px}
+  .profile-fields .file-button{padding:7px 9px;margin-bottom:4px}
+  #welcome-save{margin-top:6px;padding:9px 12px}
+}
+/* Zoom 150% em 820x600 (viewport ~547x400) ou paisagem curta: aperta o "Como funciona" para caber. */
+@media(max-height:480px){
+  #welcome-dialog{padding:10px 12px}
+  #welcome-dialog h2{font-size:16px}
+  #welcome-dialog .dialog-description{font-size:10px;line-height:1.35}
+  .welcome-steps{gap:5px;margin:6px 0}
+  .welcome-steps>div{padding:4px 6px;gap:6px}
+  .welcome-steps p{font-size:9.5px;line-height:1.3}
+  .welcome-steps span{width:18px;height:18px;font-size:9px}
+  .welcome-profile{padding-top:6px}
+  .welcome-profile> .dialog-description{display:none}
+  .welcome-profile h3{font-size:11px;margin-bottom:1px}
+  .profile-row{margin-top:2px;gap:8px}
+  #welcome-preview .avatar{width:40px;height:40px;font-size:15px}
+  .profile-fields label{font-size:10px}
+  .profile-fields input:not([type=file]){margin-bottom:3px;padding:5px 8px;font-size:12px}
+  .profile-fields .file-button{padding:4px 8px;margin-bottom:3px;font-size:10px}
+  .profile-fields button{font-size:10px;padding:4px 8px}
+  .welcome-profile .auto-option{margin-top:4px;font-size:10px}
+  #welcome-save{margin-top:5px;padding:7px 10px;min-height:34px}
+}
+/* Celular em paisagem (data-mobile=true e tela larga porem baixa): mesma pilha do retrato. */
+@media(max-height:560px) and (min-width:761px){
+  html[data-mobile=true] body.in-room .layout{display:flex;flex-direction:column;gap:4px;padding:4px 8px;overflow:hidden}
+  html[data-mobile=true] body.in-room header{height:36px;padding:2px 10px}
+  html[data-mobile=true] body.in-room .brand{font-size:15px}
+  html[data-mobile=true] body.in-room .brand .logo{width:24px;height:24px;border-radius:8px;font-size:18px}
+  html[data-mobile=true] body.in-room .version{display:none}
+  html[data-mobile=true] body.in-room .toolbar{gap:2px}
+  html[data-mobile=true] body.in-room .toolbar button{padding:4px;min-width:32px;min-height:30px}
+  html[data-mobile=true] body.in-room .toolbar button>span:not(.avatar){display:none}
+  html[data-mobile=true] body.in-room .toolbar .avatar{width:24px;height:24px}
+  html[data-mobile=true] body.in-room .intro,html[data-mobile=true] body.in-room .privacy{display:none}
+  html[data-mobile=true] body.in-room aside{display:flex;gap:6px;align-items:center;flex-shrink:0;overflow:visible}
+  html[data-mobile=true] body.in-room .invitation{flex:1;min-width:0;margin:0;padding:1px 6px;border:0;background:none}
+  html[data-mobile=true] body.in-room .invitation .eyebrow{display:none}
+  html[data-mobile=true] body.in-room .invitation strong{font-size:12px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html[data-mobile=true] body.in-room .room-code-hint{margin:0;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html[data-mobile=true] body.in-room .copy-actions{display:none}
+  html[data-mobile=true] body.in-room .people-button{width:auto;flex-shrink:0;margin:0;padding:3px 6px;font-size:0;border:0;gap:4px}
+  html[data-mobile=true] body.in-room .people-button>span{font-size:11px}
+  html[data-mobile=true] body.in-room .voice-bar{padding:1px 6px;min-height:0;gap:4px}
+  html[data-mobile=true] body.in-room .voice-bar button{padding:3px 7px;min-height:26px;font-size:10px}
+  html[data-mobile=true] body.in-room .workspace{flex:1;min-height:0;border:0;background:#1b1b1b}
+  html[data-mobile=true] body.in-room .workspace nav{min-height:32px}
+  html[data-mobile=true] body.in-room .workspace nav button{height:32px;font-size:11px}
+  html[data-mobile=true] body.in-room .panel{padding:6px;gap:4px}
+  html[data-mobile=true] body.in-room footer{height:24px;font-size:9px;padding:0 10px}
+  html[data-mobile=true] body.in-room #disconnect{min-height:24px;padding:2px 6px;font-size:10px}
+  html[data-mobile=true] body.in-room .transfer-list{max-height:58px;margin:2px 0;gap:4px}
+  html[data-mobile=true] body.in-room .transfer-card{padding:5px 8px}
+  html[data-mobile=true] body.in-room .transfer-sub{display:none}
+  html[data-mobile=true] body.in-room .chat-tools{gap:4px}
+  html[data-mobile=true] body.in-room .chat-tools button{min-height:28px;padding:3px 7px;font-size:10px}
+  html[data-mobile=true] body.in-room #chat-form{gap:5px}
+  html[data-mobile=true] body.in-room #message{padding:7px 9px;font-size:14px}
+  html[data-mobile=true] body.in-room #send,html[data-mobile=true] body.in-room #stickers-button{min-height:34px;width:36px}
+  html[data-mobile=true] body.in-room .input-hint{display:none}
+  html[data-mobile=true] body.in-room .message{margin-bottom:8px}
+}
+/* Teclado aberto no celular / janela muito baixa: libera espaco para o campo de mensagem. */
+@media(max-height:520px){
+  html[data-mobile=true] body.in-room header{height:40px;padding:2px 10px}
+  html[data-mobile=true] body.in-room .invitation{padding:2px 8px}
+  html[data-mobile=true] body.in-room .invitation .eyebrow{display:none}
+  html[data-mobile=true] body.in-room .invitation strong{margin:0}
+  html[data-mobile=true] body.in-room .voice-bar{padding:2px 6px}
+  html[data-mobile=true] body.in-room #voice-status{display:none}
+  html[data-mobile=true] body.in-room .workspace nav{min-height:34px}
+  html[data-mobile=true] body.in-room .workspace nav button{height:34px}
+  html[data-mobile=true] body.in-room .input-hint{display:none}
+  html[data-mobile=true] body.in-room footer{height:28px}
+  html[data-mobile=true] body.in-room .chat-tools{flex-wrap:nowrap;overflow-x:auto;gap:4px}
+  html[data-mobile=true] body.in-room .chat-tools button{flex:0 0 auto;min-height:34px;padding:5px 8px;font-size:10px}
+  html[data-mobile=true] body.in-room #message{padding:9px 9px}
+  html[data-mobile=true] body.in-room #send,html[data-mobile=true] body.in-room #stickers-button{min-height:38px}
+}
+
+/* Faz o painel de transmissão rolar como um todo quando o conteúdo cresce em janela pequena. */
+#stream-panel{overflow-y:auto}
+.stream-grid{flex:0 0 auto;max-height:100%;overflow:visible}
+.stream-grid.focus-mode{height:min(56vh,100%);flex:1 1 auto;overflow:hidden}
+#stream-empty{flex:1 1 auto}
+@media(max-width:760px){
+  .stream-grid:not(.focus-mode){max-height:none}
+  .stream-grid.focus-mode{height:46vh}
+}
+
+/* Convite por QR Code (gerado localmente, sem servico externo). */
+.qr-dialog{width:min(430px,94vw)}
+.qr-box{display:grid;place-items:center;padding:14px;margin:10px 0;border-radius:14px;background:#fff;border:1px solid var(--border)}
+.qr-box img{display:block;width:min(250px,100%);height:auto;image-rendering:pixelated}
+.qr-code-text{margin:4px 0 2px;text-align:center;font-size:22px;font-weight:800;letter-spacing:.5px;color:var(--accent)}
+.qr-invite-text{margin:0 0 12px;text-align:center;font-family:Consolas,monospace;font-size:12px;color:var(--secondary);word-break:break-all}
+.copy-actions{flex-wrap:wrap}
+
+/* Respostas, reacoes e acoes das mensagens. */
+.reply-bar{display:flex;align-items:center;gap:8px;margin:4px 0 0;padding:5px 8px 5px 10px;border-left:3px solid var(--accent);border-radius:8px;background:var(--input)}
+.reply-bar-text{flex:1;min-width:0}
+.reply-bar span{display:block;font-size:10px;font-weight:700;color:var(--accent)}
+.reply-bar p{margin:1px 0 0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--secondary)}
+.reply-bar>button{border:0;background:none;color:var(--secondary);font-size:18px;padding:2px 8px;min-height:0;line-height:1}
+.message-body{flex:1;min-width:0;max-width:100%}
+.message .reply-preview{margin:4px 0 0;padding:4px 8px;border-left:3px solid var(--accent);border-radius:6px;background:var(--input);color:var(--secondary);font-size:11px;line-height:1.4;max-width:100%}
+.message .reply-preview strong{display:block;color:var(--accent);font-size:10px}
+.message .reply-preview span{display:block;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.message-tools{display:flex;gap:2px;flex-wrap:wrap;margin-top:3px;opacity:.55;transition:opacity .15s}
+.message:hover .message-tools,.message:focus-within .message-tools{opacity:1}
+.msg-action{border:0!important;background:none!important;color:var(--muted)!important;font-size:10px!important;padding:2px 5px!important;min-height:0!important;border-radius:6px}
+.msg-action:hover{color:var(--accent)!important;background:var(--raised)!important}
+.reaction-picker{display:flex;gap:2px;flex-wrap:wrap;margin-top:4px;padding:4px 6px;border:1px solid var(--border);border-radius:12px;background:var(--input);width:max-content;max-width:100%}
+.reaction-picker button{border:0;background:none;font-size:18px;line-height:1;padding:4px 5px;min-height:0}
+.reaction-picker button:hover{background:var(--raised)}
+.reactions{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.reaction-chip{border:1px solid var(--border)!important;background:var(--raised)!important;color:var(--text)!important;font-size:11px!important;padding:1px 7px!important;border-radius:999px!important;min-height:0!important;line-height:1.6}
+.reaction-chip.mine{border-color:var(--accent)!important;background:var(--purple)!important;color:var(--on-brand)!important}
+#copy-diagnostics{margin-top:6px}
+html[data-mobile=true] .message-tools{opacity:.9}
+@media(max-width:760px){
+  .message .reply-preview span{max-width:180px}
+  .chat-tools button span{font-size:10px}
+}

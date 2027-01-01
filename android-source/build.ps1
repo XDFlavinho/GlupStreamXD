@@ -31,13 +31,14 @@ Check-Step 'empacotar classes'
 & (Join-Path $BuildTools 'd8.bat') --lib $PlatformJar --min-api 26 --output "$build/dex" "$build/classes.jar"
 Check-Step 'gerar DEX'
 Add-Type -AssemblyName System.IO.Compression
+try { Add-Type -AssemblyName System.IO.Compression.FileSystem } catch {}
 $archive = [IO.Compression.ZipFile]::Open("$build/base.apk", [IO.Compression.ZipArchiveMode]::Update)
 try {
     Get-ChildItem "$build/dex" -Filter '*.dex' | ForEach-Object { [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $_.FullName, $_.Name) | Out-Null }
     # Normalização explícita: assets Android usam '/', inclusive ao compilar no Windows.
-    $assetsRoot = Join-Path $source 'assets'
+    $assetsRoot = (Resolve-Path (Join-Path $source 'assets')).Path.TrimEnd('\') + '\'
     Get-ChildItem -LiteralPath $assetsRoot -Recurse -File | ForEach-Object {
-        $entryName = 'assets/' + [IO.Path]::GetRelativePath($assetsRoot, $_.FullName).Replace('\','/')
+        $entryName = 'assets/' + $_.FullName.Substring($assetsRoot.Length).Replace('\','/')
         [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $_.FullName, $entryName) | Out-Null
     }
 }
@@ -49,7 +50,7 @@ if (!(Test-Path -LiteralPath $KeyStore)) {
     & (Join-Path $JavaHome 'bin/keytool.exe') -genkeypair -keystore $KeyStore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=Android Debug,O=GlupStreamXD,C=BR' -noprompt
     Check-Step 'gerar chave de desenvolvimento'
 }
-$apk = Join-Path $output 'GlupStreamXD-Android-2.0.1.apk'
+$apk = Join-Path $output 'GlupStreamXD-Android-2.2.0.apk'
 & (Join-Path $BuildTools 'apksigner.bat') sign --ks $KeyStore --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out $apk "$build/aligned.apk"
 Check-Step 'assinar APK'
 & (Join-Path $BuildTools 'apksigner.bat') verify --verbose $apk

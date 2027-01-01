@@ -1,0 +1,22 @@
+Android Emulator oficial (Android SDK cmdline-tools) — teste do APK 2.2.0
+AVD: glup36 (dispositivo pixel_5, system-images;android-36;google_apis;x86_64)
+Emulador: Android emulator version 37.3.10.0 (build_id 16970787)
+Aceleração: AEHD (Android Emulator hypervisor driver) v2.2 instalado e ativo — emulator-check accel = 0 ("AEHD (version 2.2) is installed and usable.")
+Android: 16 (API 36), ABI x86_64
+Tela: 1080x2340, densidade 440 dpi
+WebView: com.google.android.webview 133.0.6943.137 (Chromium 133)
+Instalação: adb install -r android\GlupStreamXD-Android-2.2.0.apk -> Success (247.973 bytes, SHA-256 DFE14464B5EADCF429B6AA80A5EFC098A38909D4B5CF0E99D6E1F7DF1F959668)
+Pacote instalado: com.glupstreamxd.mobile versionCode=5 versionName=2.2.0 (minSdk 26, targetSdk 36)
+FATAL EXCEPTION no logcat: 0
+Tela "Como funciona" na primeira abertura: exibida no APK (A01-primeiro-uso.png)
+Teste de interoperabilidade real PC (Electron 2.2.0) x emulador (APK 2.2.0): 9/9 passos (relatorios\provas\android-interop.txt)
+  - Android entrou com código curto, pedido de aprovação exibido no PC com nome, host aceitou, conectaram por P2P
+  - Chat nos dois sentidos, resposta com citação e reação 💜 sincronizados
+  - Ponte nativa aceita copiar código curto (#NNNN), convite, diagnóstico e recusa texto acima de 8000 caracteres; botão "Copiar diagnóstico" confirma
+  - Exportar conversa no Android grava .txt em /sdcard/Download (MediaStore) com as mensagens da sessão (conferido por adb)
+  - 10 temas disponíveis no APK; tema Roxo & Creme aplicado no Android
+  - PC transmitiu a tela; Android recebeu vídeo 480x270 (track video) no WebView
+  - Android saiu; PC continuou na sala (state waiting, 1 membro)
+Capturas: relatorios\prints\android-2.2.0 (11 PNGs: A01..A08 do emulador + H01..H03 do PC)
+Observação: a aceleração do emulador exigiu instalar o driver oficial AEHD v2.2 da Google (pacote aehd-windows_v2_2_0.zip, serviço "aehd" em execução), com aprovação de administrador do usuário. O emulador foi executado sem janela (-no-window) e com -gpu swiftshader_indirect.
+Correções feitas na revisão final do Android: a ponte nativa agora copia código curto/diagnóstico (antes só aceitava convite/ID/Pix), salva a conversa exportada em Downloads (MediaStore, API 29+; pasta do app em Android 8/9), abre PayPal e a página de Releases no navegador.

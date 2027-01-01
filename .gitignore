@@ -4,7 +4,7 @@ build/
 out/
 *.log
 
-# Variáveis de ambiente / segredos
+# VariÃ¡veis de ambiente / segredos
 .env
 .env.*
 !.env.example

@@ -1,56 +1,31 @@
-# GlupStreamXD Android 2.0.1
+# GlupStreamXD Android 2.2.0
 
-Cliente Android para assistir à tela de um host Windows e participar do chat com até 10 espectadores. Agora inclui nome/foto salvos, figurinhas, lista de participantes, ajuda/apoio e estatísticas.
+Cliente Android (WebView) para entrar nas salas do GlupStreamXD 2.2.0 no Windows como espectador: chat, figurinhas, áudio recebido da transmissão, estatísticas, ajuda/apoio e perfil local.
+
+## O que mudou nesta versão
+
+- Assets web sincronizados com o PC 2.2.0 (protocolo 4): código curto `#NNNN`, pedido de aprovação do host, transmissões em grade com foco/volume/mudo, tela inicial "Como funciona" com nome/foto opcionais, paleta roxo `#441C5A` / creme `#FBE3C1`, temas extras (10 no total), QR Code do convite, resposta/reações/exportar no chat e diagnóstico copiável.
+- Links de convite `glupstreamxd://glup-NNNN` (4 dígitos) aceitos no Java e na ponte de cópia.
+- `versionName 2.2.0`, `versionCode 5`; manifest e script de build sem Gradle continuam iguais.
+- O Android continua **somente espectador**: não transmite tela, não captura áudio por aplicativo (recurso exclusivo do Windows) e não envia arquivos grandes (botão desabilitado).
 
 ## Instalar e conectar
 
-1. Instale o APK 2.0.1 sobre a versão anterior. Pacote e chave de assinatura são os mesmos.
-2. Atualize o Windows também para **2.0.1**. O protocolo de grupo não aceita versões 1.0.
-3. No PC, crie uma sala e envie o ID. No Android, use **Entrar em Sala**.
-4. O host inicia a transmissão no PC; o vídeo abre automaticamente no celular.
-5. Toque no avatar no topo para salvar nome/foto; na carinha do chat para figurinhas; no gráfico para estatísticas; no ponto de interrogação para ajuda e apoio.
-6. Para ouvir, o host marca **Áudio do sistema** antes da captura. Use Mudo/Ativar som no player e o volume de mídia do celular.
+1. O APK foi assinado com uma **chave de desenvolvimento nova** (a chave original não estava nos arquivos recebidos). Por isso, se houver versão anterior instalada, desinstale-a antes (isso apaga perfil/foto locais) e instale `GlupStreamXD-Android-2.2.0.apk`.
+2. No PC, atualize também para o GlupStreamXD 2.2.0 desta entrega. O protocolo 4 não conversa com versões antigas.
+3. No PC, crie a sala; no Android, digite o código curto (ex.: `4405`) em **Entrar em Sala** e aguarde o host aceitar.
+4. Nome e foto são opcionais (a tela "Como funciona" aparece na primeira abertura). O host inicia a transmissão e o vídeo abre na aba Transmissão; qualquer pessoa aprovada (no PC) também pode transmitir e o Android vê todos os blocos.
 
-Requisitos: Android 8+ e Android System WebView atualizado. O APK é universal (sem bibliotecas por arquitetura de CPU), assinado para instalação direta/desenvolvimento. Não é para iPhone e não foi publicado na Play Store. No Windows, **Ajuda → Salvar APK Android** também disponibiliza o mesmo arquivo sem download externo.
-
-O celular é espectador, não transmite sua tela. Mantenha o app visível: o sistema pode suspender conexões em segundo plano. Nome e foto ficam no armazenamento local; mensagens e figurinhas não são persistidas. Foto/figurinha são selecionadas pelo seletor do sistema, sem permissão de acesso amplo ao armazenamento, câmera ou microfone. Fotos são reduzidas para até 96 px e figurinhas para até 256 px, com limites no protocolo.
-
-## Rede e estatísticas
-
-O protocolo PeerJS é compartilhado com o Windows. O host distribui mensagens e envia uma cópia do vídeo por espectador. Sinalização, STUN e TURN públicos mantêm as limitações da versão anterior.
-
-As estatísticas mostram somente payload das conexões WebRTC deste aplicativo: banda, totais amostrados, RTT, jitter, perda, codec, FPS e resolução quando disponíveis. Excluem broker, navegação LivePix, cabeçalhos IP/UDP e outros aplicativos. Não equivalem à franquia da operadora nem ao atraso do vídeo.
+Requisitos: Android 8+ e Android System WebView atualizado. O APK é universal, sem bibliotecas nativas por CPU, e não foi testado em aparelho físico nesta entrega — o layout foi validado em Chromium com os mesmos assets (retrato, paisagem e teclado) e o build foi verificado com `aapt` e `apksigner`.
 
 ## Compilar
 
-No Windows com PowerShell 7, JDK 17+, Android SDK Platform 36 e Build Tools 36.0.0:
+Requer JDK 17+ e Android SDK Build Tools 36.0.0 + Platform 36 (sem Gradle):
 
 ```powershell
-./build.ps1 -JavaHome 'C:\caminho\jdk-17' -SdkRoot 'C:\caminho\Android\Sdk'
+powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1 -JavaHome <caminho-jdk> -BuildTools <caminho-build-tools-36> -PlatformJar <caminho-android-36\android.jar>
 ```
 
-Ou defina `JAVA_HOME`/`ANDROID_HOME`. Não é necessário Gradle. Para pastas extraídas manualmente, use `-BuildTools` e `-PlatformJar` apontando para `android.jar`.
+Saída: `dist\GlupStreamXD-Android-2.2.0.apk`. A chave de desenvolvimento fica em `signing\debug.keystore` (ignorada pelo git; guarde-a para futuras atualizações com a mesma assinatura). Para usar a chave original, se disponível, passe `-KeyStore`.
 
-O script usa aapt2, javac, d8, zipalign e apksigner. Resultado: `dist/GlupStreamXD-Android-2.0.1.apk`.
-
-A chave local está em `signing/debug.keystore`, alias `androiddebugkey`, senha de desenvolvimento `android`. Preserve esse arquivo para futuras atualizações; não está no ZIP nem no controle de versão. Recompilar em outro ambiente sem a chave gera outra identidade de assinatura, exigindo desinstalação ou uso da chave original via `-KeyStore`. Para publicação de produção, substitua por um fluxo de assinatura próprio.
-
-## Código e testes
-
-`app/src/main/java/.../MainActivity.java` é o contêiner com WebView, seletor de imagens, fullscreen, links de convite e ponte nativa restrita. `app/src/main/assets/web` contém os mesmos módulos de interface/protocolo do Windows. A diferença de HTML é a marca `data-mobile="true"`.
-
-O teste de integração fica no projeto Windows e abre 10 clientes móveis Chromium contra um host Electron:
-
-```powershell
-# No projeto Windows, após npm install:
-npm test
-npm run test:desktop
-```
-
-A partir deste projeto, `npm run test:interop` chama o mesmo teste. Defina `GLUP_WINDOWS_PROJECT` se o projeto Windows não estiver na pasta irmã `glupstreamxd`.
-
-Consulte `VALIDACAO.md`: não houve teste desta versão em Android físico; os testes móveis usaram os mesmos assets em Chromium. Ainda precisam de verificação no aparelho: atualização/instalação, seletor de fotos, fullscreen nativo, áudio audível e retorno do segundo plano.
-
-## Correção de figurinhas
-
-Atualize o anfitrião e todos os participantes para 2.0.1. A transmissão de imagens usa fragmentação automática e não encerra a sala por erro de tamanho. Consulte CORRECOES-2.0.1.md para a validação e limitações.
+Os assets em `app\src\main\assets\web` são cópias dos arquivos de `renderer\` do projeto Windows (com `data-mobile="true"` no `<html>`). O código Java está em `app\src\main\java\com\glupstreamxd\mobile\MainActivity.java`.

@@ -1,0 +1,22 @@
+powershell : warning: [options] source value 8 is obsolete and will be removed in a future release
+No linha:1 caractere:221
++ ... 2-hotspot'; powershell -NoProfile -ExecutionPolicy Bypass -File andro ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: [optio... future release:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Note: C:\Users\Flavio\Documents\Aplicativo OtimizerXDFlavio\trabalho\GlupStreamXD-2.1.1\android-source\app\src\main\jav
+a\com\glupstreamxd\mobile\MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 warnings
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+APK pronto: C:\Users\Flavio\Documents\Aplicativo OtimizerXDFlavio\trabalho\GlupStreamXD-2.1.1\android-source\dist\GlupStreamXD-Android-2.2.0.apk

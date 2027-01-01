@@ -1,4 +1,29 @@
-# Correção 2.0.1 — figurinhas sem desconexão
+# Validação — GlupStreamXD 2.2.0 (F1–F5, C1, paleta e melhorias)
+
+Executada em Windows 10 22H2 (build 19045) x64, Electron 44.4.5, PeerJS 1.5.5, broker público PeerJS; testes ocultos com `GLUP_TEST=1` e perfil temporário, testes em primeiro plano com janelas visíveis e teste real do APK 2.2.0 no **Android Emulator oficial (Android 16 / API 36, x86_64, WebView 133)**.
+
+## Automatizada
+
+- `npm test` — **15/15** testes unitários passaram (protocolo 4, código curto `#NNNN` + bloqueio de tentativas, sessão/aprovação, resposta/reação validadas sem forjar remetente, Pix CRC, estatísticas).
+- `npm run test:e2e` — **22/22** passos passaram: "Como funciona" na primeira abertura; perfil opcional com foto 128×128 (~815 bytes); sala com código curto e aprovação do host; chat nos dois sentidos; **QR Code do convite** (imagem data URL de 208 px com `glupstreamxd://glup-NNNN`); **10 temas** aplicando tokens e salvando a escolha; **resposta com citação**; **reações 💜 adicionar/remover** sincronizadas; **exportar conversa** e **copiar diagnóstico sem senha/segredo/chat**; F1 avisando que este Windows não suporta captura por processo e sem usar áudio do sistema; transmissão do host e do convidado (P2P direto), host parando transmissão alheia sem derrubar a sala, foco/volume/mudo por bloco; F4 envio em fluxo de 18 MB com SHA-256, cancelamento apagando parcial (arquivo de 96 MB), queda forçada em 64 MB com retomada de 0,3 MB e SHA-256 válido, recusa sem gravar, envio no sentido inverso.
+- `node tests\foreground.cjs` (janelas visíveis, primeiro plano) — **10/10** passos: duas janelas reais, QR Code, seletor com 10 temas, aprovação do convidado, resposta citada + reação 💜, 9 temas fotografados, exportação/diagnóstico sem segredos, QR no layout de celular 390×844, sem erros de página. Capturas em `relatorios\prints\novos` (15 PNGs).
+- `node tests\android-interop.cjs` (emulador oficial + PC em primeiro plano) — **9/9** passos: APK 2.2.0 aberto no Android 16 com "Como funciona" e versão 2.2.0; host PC cria sala `#NNNN` e mostra o QR; Android entra pelo código curto e o PC recebe o pedido com nome; conectam P2P; chat nos dois sentidos com resposta citada e reação 💜; **ponte nativa copia código curto/convite/diagnóstico** (e recusa texto acima de 8000 caracteres), botão "Copiar diagnóstico" confirma e **exportar conversa grava `.txt` em `/sdcard/Download`** com as mensagens da sessão; 10 temas disponíveis no APK (Roxo & Creme aplicado); PC transmite tela e o Android recebe vídeo 480×270 (track video); Android sai e o PC continua na sala. Capturas em `relatorios\prints\android-2.2.0` (11 PNGs).
+- `npm run build` — instalador NSIS gerado em `dist\GlupStreamXD-2.2.0-x64-Setup.exe` (113.785.011 bytes, SHA-256 `3D361763F5EE0F3F233D19BCBF1D35E1E8D0160ACDD5C60934BA0A2C49A581A5`); `win-unpacked` e instalação silenciosa em pasta temporária testados ocultos (abre versão 2.2.0, mostra "Como funciona", traz `audio-helper.exe` e o APK 2.2.0 em `resources` com o mesmo SHA-256, cores `#441C5A`/`#FBE3C1`); desinstalação removeu a pasta.
+- APK 2.2.0: `aapt2` confirma `com.glupstreamxd.mobile`, versionCode 5, versionName 2.2.0, minSdk 26, targetSdk 36; `apksigner verify` confirma v2/v3 com chave de desenvolvimento nova (certificado SHA-256 `38dc5b59…82af0b`); 247.973 bytes, SHA-256 `DFE14464B5EADCF429B6AA80A5EFC098A38909D4B5CF0E99D6E1F7DF1F959668`. Chave original não estava nos arquivos recebidos; exige desinstalar a versão anterior. A revisão final corrigiu na ponte Android: copiar código curto/diagnóstico, salvar conversa exportada em Downloads (MediaStore) e abrir PayPal/Releases.
+- Prints: 61 telas "depois" em `relatorios\prints\depois` e 13 "antes" em `relatorios\prints\antes`, 15 de melhorias em `relatorios\prints\novos` e 11 do emulador Android em `relatorios\prints\android-2.2.0`.
+
+## Limitações
+
+- Nesta máquina (Windows 10 19045) o loopback por processo WASAPI não existe (`audio-helper.exe probe` → `0x8000000E`). Só o caminho "sem suporte" foi testado; captura real com 440 Hz x 1000 Hz, troca de app durante transmissão e teste com Discord real exigem Windows 11 e agendamento.
+- Android testado no emulador oficial (AVD pixel_5, Android 16/API 36, x86_64, WebView 133) com o APK 2.2.0 e interoperabilidade real com o PC 2.2.0; **não** em aparelho físico. A aceleração exigiu instalar o driver oficial AEHD v2.2 da Google (serviço `aehd` ativo) com aprovação de administrador do usuário.
+- O protocolo 4 não conversa com a versão 2.1.1 anterior.
+- Instalador sem assinatura comercial. Nada foi publicado.
+
+Detalhes, hashes e evidências em `relatorios\RELATORIO-FINAL.md` e `relatorios\provas\`.
+
+---
+
+# Correção 2.0.1 - figurinhas sem desconexão
 
 Atualize o Windows do anfitrião e todos os participantes, incluindo o APK. O anfitrião recusa clientes antigos com canal JSON e mostra uma mensagem de atualização. No PC, Ajuda → Salvar APK Android exporta o APK atualizado.
 

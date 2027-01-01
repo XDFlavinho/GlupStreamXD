@@ -4,11 +4,35 @@
   const rate = value => (value * 8 / 1000000).toFixed(2) + ' Mb/s';
   const number = value => Number.isFinite(value) ? value.toFixed(1) : '—';
   class Stats {
-    constructor(room, stream) {
-      this.room = room; this.stream = stream; this.reset(); this.endedAt = this.since;
+    constructor(room, stream, voice) {
+      this.room = room; this.stream = stream; this.voice = voice; this.reset(); this.endedAt = this.since;
       room.addEventListener('state', ({ detail }) => { if (detail === 'connecting') { this.reset(); this.endedAt = null; } else if (detail === 'offline') this.endedAt = Date.now(); });
       this.timer = setInterval(() => this.tick(), 2000);
       document.getElementById('stats-button').addEventListener('click', () => this.render());
+      document.getElementById('copy-diagnostics').addEventListener('click', () => this.copyDiagnostics());
+    }
+    diagnosticsText() {
+      const lines = [
+        'GlupStreamXD — diagnóstico',
+        'Data: ' + new Date().toLocaleString('pt-BR'),
+        'Versão: ' + (document.querySelector('.version')?.textContent || '—'),
+        'Estado: ' + this.room.state + ' · Papel: ' + (this.room.role || '—') + ' · Pessoas: ' + this.room.members.size + ' / 11',
+        'Envio agora: ' + rate(this.tx) + ' · Recebendo agora: ' + rate(this.rx),
+        'Total enviado: ' + mb(this.totalTx) + ' · Total recebido: ' + mb(this.totalRx),
+        'Áudio do aplicativo: ' + (document.getElementById('app-audio-label')?.textContent || '—'),
+        'Conexões observadas: ' + this.rows.length
+      ];
+      this.rows.forEach((row, index) => {
+        lines.push(`- ${row.kind} ${index + 1}: rota ${row.route} · RTT ${number(row.rtt)} ms · envio ${rate(row.tx)} · receb ${rate(row.rx)} · perda ${row.loss == null ? '—' : number(row.loss) + '%'} · jitter ${row.jitter == null ? '—' : number(row.jitter) + ' ms'} · codec ${row.codec} · limitação ${row.quality} · estado ${row.state}`);
+      });
+      lines.push('Navegador: ' + navigator.userAgent);
+      lines.push('Observação: dados desta sessão; não inclui credenciais, código da sala nem conteúdo de conversas.');
+      return lines.join('\r\n');
+    }
+    async copyDiagnostics() {
+      const status = document.getElementById('stat-copy-status');
+      try { await desktop.copy(this.diagnosticsText()); status.textContent = 'Diagnóstico copiado. Nada de senha ou conversa foi incluído.'; setTimeout(() => { status.textContent = ''; }, 3500); }
+      catch { status.textContent = 'Não foi possível copiar o diagnóstico.'; }
     }
     reset() { this.previous = new WeakMap(); this.totalTx = 0; this.totalRx = 0; this.history = []; this.rows = []; this.tx = 0; this.rx = 0; this.since = Date.now(); this.epoch = (this.epoch || 0) + 1; }
     async sample(pc, id, kind) {
@@ -29,12 +53,12 @@
       let videoOutbound;
       reports.forEach(r => {
         if (r.type === 'outbound-rtp' && r.kind === 'video') videoOutbound = r;
-        if (['inbound-rtp','outbound-rtp'].includes(r.type) && r.kind === 'audio') row.audio = true;
+        if (['inbound-rtp','outbound-rtp'].includes(r.type) && r.kind === 'audio') { row.audio = true; if(kind==='Voz'){row.codec=reports.get(r.codecId)?.mimeType || '—';if(r.jitter!=null)row.jitter=r.jitter*1000;if(r.packetsLost!=null)row.loss=100*Math.max(0,r.packetsLost)/Math.max(1,(r.packetsReceived||0)+Math.max(0,r.packetsLost));} }
         if (['inbound-rtp','outbound-rtp'].includes(r.type) && (r.kind === 'video' || r.mediaType === 'video')) {
           row.resolution = r.frameWidth && r.frameHeight ? `${r.frameWidth} × ${r.frameHeight}` : '—'; row.fps = r.framesPerSecond;
           row.codec = reports.get(r.codecId)?.mimeType?.replace('video/', '') || '—'; row.quality = r.qualityLimitationReason || '—';
           if (r.packetsLost != null) row.loss = 100 * Math.max(0, r.packetsLost) / Math.max(1, (r.packetsReceived || 0) + Math.max(0, r.packetsLost));
-          if (r.jitter != null) row.jitter = r.jitter * 1000;
+          if (r.jitter != null) row.jitter = r.jitter * 1000; if(r.jitterBufferEmittedCount>0)row.bufferMs=r.jitterBufferDelay/r.jitterBufferEmittedCount*1000;
           row.dropped = r.framesDropped ?? null; row.frames = r.framesEncoded ?? r.framesDecoded ?? null;
           const totalTime = r.totalEncodeTime ?? r.totalDecodeTime; if (totalTime != null && row.frames) row.encodeMs = totalTime * 1000 / row.frames;
         }
@@ -48,6 +72,7 @@
         const jobs = [];
         for (const [id, link] of this.room.links) if (link.ready && link.conn.peerConnection) jobs.push(this.sample(link.conn.peerConnection, id, 'Dados'));
         for (const [id, record] of this.stream.calls) if (record.media.peerConnection) jobs.push(this.sample(record.media.peerConnection, id, 'Mídia'));
+        for(const [id,record] of this.voice?.calls || []) if(record.media.peerConnection) jobs.push(this.sample(record.media.peerConnection,id,'Voz'));
         const settled = await Promise.allSettled(jobs); if (epoch !== this.epoch) return;
         this.rows = settled.filter(item => item.status === 'fulfilled').map(item => item.value);
         this.tx = 0; this.rx = 0;
@@ -68,12 +93,12 @@
       const list = $('stats-rows'); list.replaceChildren();
       for (const row of this.rows) {
         const tr = document.createElement('tr');
-        const values = [row.name + ' · ' + row.kind, rate(row.tx), rate(row.rx), number(row.rtt) + ' ms', row.route, row.resolution, number(row.fps), row.loss == null ? '—' : number(row.loss) + '%', row.jitter == null ? '—' : number(row.jitter) + ' ms', row.codec + (row.audio ? ' + áudio' : ''), row.frames ?? '—', row.dropped ?? '—', row.encodeMs == null ? '—' : number(row.encodeMs) + ' ms', row.quality, row.state];
+        const values = [row.name + ' · ' + row.kind, rate(row.tx), rate(row.rx), number(row.rtt) + ' ms', row.route, row.resolution, number(row.fps), row.loss == null ? '—' : number(row.loss) + '%', row.jitter == null ? '—' : number(row.jitter) + ' ms', (row.bufferMs==null?'—':number(row.bufferMs)+' ms'), row.codec + (row.audio ? ' + áudio' : ''), row.frames ?? '—', row.dropped ?? '—', row.encodeMs == null ? '—' : number(row.encodeMs) + ' ms', row.quality, row.state];
         for (const value of values) { const td = document.createElement('td'); td.textContent = String(value); tr.append(td); } list.append(tr);
       }
       const canvas = $('traffic-chart'), ctx = canvas.getContext('2d'); const w = canvas.width, h = canvas.height; ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#151515'; ctx.fillRect(0,0,w,h);
       const max = Math.max(125000, ...this.history.flat());
-      for (const [column, color] of [[0,'#a78bfa'],[1,'#22c55e']]) { ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 2; this.history.forEach((point, index) => { const x = index / 59 * w, y = h - 8 - point[column] / max * (h - 16); if (index === 0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }); ctx.stroke(); }
+      for (const [column, color] of [[0,'#fbe3c1'],[1,'#22c55e']]) { ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 2; this.history.forEach((point, index) => { const x = index / 59 * w, y = h - 8 - point[column] / max * (h - 16); if (index === 0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }); ctx.stroke(); }
       $('chart-scale').textContent = 'Últimos 2 minutos · escala até ' + rate(max) + ' · roxo: envio / verde: recebimento';
     }
   }

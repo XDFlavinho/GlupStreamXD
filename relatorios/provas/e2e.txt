@@ -1,0 +1,25 @@
+PASS carrega sem erros e mostra Como funciona na primeira abertura ÔÇö dialogo aberto nos dois
+PASS F5: perfil opcional na tela inicial (nome + foto reduzida) ÔÇö foto 128x128, ~815 bytes
+PASS F2: host cria sala com codigo curto automatico ÔÇö codigo #3789, C├│digo curto digite com ou sem # ┬À ID completo: glup-3789
+PASS F2: convidado digita so os 4 digitos (sem #) e aguarda aprovacao ÔÇö pedido exibido ao host com nome e foto
+PASS F2: host aceita e os dois conectam ÔÇö conectados
+PASS chat nos dois sentidos
+PASS QR Code do convite e gerado localmente com o link completo ÔÇö QR 208px para glupstreamxd://glup-3789
+PASS temas extras aplicam tokens e ficam salvos ÔÇö 10 temas no seletor (inclui o escuro original)
+PASS chat: responder mensagem com citacao ÔÇö citacao exibida no convidado e barra fechou
+PASS chat: reacoes por mensagem (adicionar e remover) ÔÇö reacao apareceu nos dois e sumiu ao clicar de novo
+PASS chat: exportar conversa e diagnostico sem segredos ÔÇö texto exportado com mensagens; diagnostico sem senha/segredo/chat
+PASS F1: audio por aplicativo avisa que este Windows nao suporta e nao usa som do sistema ÔÇö Este Windows n├úo permite isolar o ├íudio por aplicativo (captura por processo indispon├¡vel 
+PASS F3: host transmite tela e convidado recebe video ÔÇö 8 fontes; video recebido 320x180 tracks=video
+PASS F3: convidado tambem transmite e host recebe (P2P direto) ÔÇö host com 2 tiles em grade
+PASS F3: host para a transmissao do convidado sem derrubar a sala ÔÇö transmissao do convidado encerrada; sala conectada
+PASS F3: foco (ampliar) e controles de volume/mudo por tile ÔÇö foco entra/sai; volume e mudo presentes
+PASS host para a propria transmissao ÔÇö grade vazia nos dois
+PASS F4: host envia arquivo de 18 MB em fluxo e convidado aceita ÔÇö 18886713 bytes, SHA-256 0eb5d906b7ec79a0ÔÇª confere
+PASS F4: cancelamento no meio apaga o parcial e avisa os dois lados ÔÇö parcial apagado; quem enviaviu recebeu aviso
+PASS F4: queda no meio da transferencia retoma do offset e conclui com SHA-256 valido ÔÇö cortado em 2.3 MB; retomou e conferiu 64 MB
+PASS F4: convidado recusa outro arquivo e nada e salvo ÔÇö recusa avisada a quem enviou; pasta vazia
+PASS F4: convidado envia para host (sentido inverso) ÔÇö host recebeu volta.dat
+
+RESULTADO: 22/22 passaram
+PASTA: C:\Users\Flavio\AppData\Local\Temp\glup-e2e-2yOSQw

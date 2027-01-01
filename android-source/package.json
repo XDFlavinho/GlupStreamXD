@@ -1,6 +1,6 @@
 {
   "name": "glupstreamxd-android",
-  "version": "2.0.1",
+  "version": "2.2.0",
   "private": true,
   "description": "Cliente Android de chat e recepção de tela do GlupStreamXD Windows",
   "scripts": { "test:interop": "node tests/interop.cjs" },

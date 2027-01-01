@@ -1,0 +1,23 @@
+Ô£ö F2: parseRoom aceita codigo curto com/sem #, ID e convite; rejeita links externos (5.5241ms)
+Ô£ö imagem e perfil: SVG, URL externa e tamanho excessivo sao recusados; foto 40 KB aceita (1.6149ms)
+Ô£ö F2: host gera codigo curto glup-NNNN e sessionSecret; convidado pede aprovacao e recebe welcome (7.6728ms)
+Ô£ö F2: host recusa entrada e convidado recebe o motivo; codigo errado limita tentativas locais (5.0529ms)
+Ô£ö F2: convidado recebe pending e welcome; protocolo antigo e recusado (2.3141ms)
+Ô£ö F2: sala aceita 10 participantes aprovados e recusa o 11o sem afetar os demais (2.3575ms)
+Ô£ö F3: host retransmite stream de convidado, substitui anterior e qualquer membro pode transmitir (1.8333ms)
+Ô£ö F3: chamada de tela entre convidados exige membro + sessionSecret; o host nao precisa estar na chamada (2.3355ms)
+Ô£ö F3/F2: mensagens de chat nao podem forjar remetente e saturacao de envio nao fecha conexoes (1.753ms)
+Ô£ö chat: resposta, reacao e remocao de reacao sao validadas e retransmitidas sem forjar remetente (2.1066ms)
+Ô£ö F4: conexao de transferencia dedicada valida protocolo, segredo e participante (1.4182ms)
+Ô£ö F2: sessao retomada com o mesmo sessionSecret entra sem novo pedido de aprovacao (5.7271ms)
+Ô£ö Pix preservado com CRC integro (0.9274ms)
+Ô£ö limpeza: sair da sala encerra timers e conexoes (1.1535ms)
+Ô£ö estat├¡sticas somam apenas deltas do par ICE selecionado, sem duplicar totais RTP (3.4798ms)
+Ôä╣ tests 15
+Ôä╣ suites 0
+Ôä╣ pass 15
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 121.8081
