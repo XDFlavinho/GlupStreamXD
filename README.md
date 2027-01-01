@@ -116,6 +116,24 @@ Atualize o anfitrião e todos os participantes para 2.0.1. A transmissão de ima
 
 ---
 
+## Apoie o projeto
+
+Se este projeto te ajudou e você quiser apoiar meu trabalho, qualquer valor ajuda demais. Obrigado!
+
+<p>
+  <a href="https://livepix.gg/xdflaviooo"><img src="https://img.shields.io/badge/LivePix-Doar-7C3AED?style=for-the-badge&logo=pix&logoColor=white" alt="Doar pelo LivePix"></a>
+  <a href="https://www.paypal.com/donate/?business=VADDFNG6AF3D8&no_recurring=0&item_name=Obrigado+pela+sua+ajuda&currency_code=BRL"><img src="https://img.shields.io/badge/PayPal-Doar-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="Doar pelo PayPal"></a>
+  <img src="https://img.shields.io/badge/Pix-Copia_e_Cola-32BCAD?style=for-the-badge&logo=pix&logoColor=white" alt="Pix Copia e Cola">
+</p>
+
+- **LivePix:** https://livepix.gg/xdflaviooo
+- **PayPal:** https://www.paypal.com/donate/?business=VADDFNG6AF3D8&no_recurring=0&item_name=Obrigado+pela+sua+ajuda&currency_code=BRL
+- **Pix Copia e Cola:** copie o código abaixo e cole no aplicativo do seu banco.
+
+```text
+00020126360014br.gov.bcb.pix0114+55169940941255204000053039865802BR5910F3D_STUDIO6009Sao Paulo610901227-20062240520daqr11985267866003686304367B
+```
+
 ## Quem fez
 
 Sou Flavio, criador do canal XD-Flavio e da InfoTec EF, de Patrocínio Paulista/SP. Trabalho com informática, manutenção de computadores e criação de ferramentas simples pro dia a dia. Meus projetos nascem da minha própria necessidade: fazer mais com pouco, sem gastar dinheiro à toa e sem enrolação. Se funciona pra mim, pode funcionar pra você também.
