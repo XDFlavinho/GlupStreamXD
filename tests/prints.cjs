@@ -6,7 +6,7 @@ const crypto = require('node:crypto');
 const { _electron } = require('playwright');
 const root = path.join(__dirname, '..');
 const outArg = process.argv.find(arg => arg.startsWith('--out='));
-const out = outArg ? outArg.slice(6) : path.join(root, 'relatorios', 'prints', 'depois');
+const out = outArg ? outArg.slice(6) : path.join(root, 'prints', 'depois');
 fs.mkdirSync(out, { recursive: true });
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 

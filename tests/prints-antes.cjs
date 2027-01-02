@@ -6,7 +6,7 @@ const os = require('node:os');
 const { _electron } = require('playwright');
 const original = process.env.GLUP_ANTES_DIR;
 if (!original) { console.error('Defina GLUP_ANTES_DIR com a pasta extraida do app 2.1.1'); process.exit(1); }
-const out = path.join(__dirname, '..', 'relatorios', 'prints', 'antes');
+const out = path.join(__dirname, '..', 'prints', 'antes');
 fs.mkdirSync(out, { recursive: true });
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 

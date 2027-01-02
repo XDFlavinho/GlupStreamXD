@@ -7,7 +7,7 @@ const os = require('node:os');
 const { execFileSync } = require('node:child_process');
 const { _electron } = require('playwright');
 const root = path.join(__dirname, '..');
-const out = path.join(root, 'relatorios', 'prints', 'android-2.2.1');
+const out = path.join(root, 'prints', 'android-2.2.1');
 fs.mkdirSync(out, { recursive: true });
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 const results = [];

@@ -7,7 +7,7 @@ const os = require('node:os');
 const { _electron } = require('playwright');
 const root = path.join(__dirname, '..');
 const outArg = process.argv.find(arg => arg.startsWith('--out='));
-const out = outArg ? outArg.slice(6) : path.join(root, 'relatorios', 'prints', 'novos');
+const out = outArg ? outArg.slice(6) : path.join(root, 'prints', 'novos');
 fs.mkdirSync(out, { recursive: true });
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 const results = [];

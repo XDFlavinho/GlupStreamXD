@@ -57,7 +57,7 @@ Chat, figurinhas, transmissão de tela de qualquer participante aprovado, áudio
 | **F3 — qualquer participante transmite** | Todos os aprovados podem transmitir tela ou janela; a aba Transmissão mostra uma grade com um `<video>` por transmissão (própria e de terceiros). Cada bloco tem Ampliar/Voltar à grade, volume e Mudo individuais. O host pode parar a transmissão de qualquer pessoa e expulsar participantes sem derrubar a sala. O áudio do app (F1) viaja junto na chamada de mídia P2P. |
 | **F4 — arquivos grandes direto entre PCs** | Botão **Arquivo** no chat: canal `RTCDataChannel` próprio (separado do chat), hash SHA-256 calculado no PC que envia, blocos de 256 KiB em fluxo com controle de janela, gravação em disco feita pelo processo principal (`main.js`) em pedaços, sem carregar o arquivo inteiro na memória. Diálogo de aceite com tamanho, remetente, pasta de destino e checagem de espaço; escolha de pasta pelo diálogo nativo; progresso, velocidade, cancelamento (apaga o parcial) e **retomada** automática (até 2 tentativas) ou manual pelo botão "Retomar" a partir do `.glup-part` guardado por 120 s. Não há limite de tamanho no protocolo. |
 | **F5 — tela inicial "Como funciona"** | Diálogo na primeira abertura com 5 passos explicando o app, nome e foto opcionais (o convidado entra como "Visitante" se deixar em branco), opção "Não mostrar esta tela novamente" e botão "Começar". Nome/foto ficam só no `localStorage`; a foto é reduzida para 128 px e no máximo ~40 KB (WebP) e aparece na lista de participantes, no chat, na grade de transmissão e nos pedidos de entrada. A tela pode ser reaberta em Ajuda → "Abrir tela Como funciona". |
-| **C1 — telas** | Ajustes de layout para janela pequena (820×600), média (1100×720), maximizada (1920×1080) e zoom 100/125/150%, além de celular em retrato (390×844), paisagem (844×390) e com o teclado aberto (390×500). A validação visual está registrada em `relatorios\RELATORIO-FINAL.md`; as capturas de tela vão no pacote de entrega. |
+| **C1 — telas** | Ajustes de layout para janela pequena (820×600), média (1100×720), maximizada (1920×1080) e zoom 100/125/150%, além de celular em retrato (390×844), paisagem (844×390) e com o teclado aberto (390×500). |
 | **Paleta da marca** | Roxo `#441C5A` e bege/creme `#FBE3C1` aplicados em botões, marca, ícones, foco, seleção, avisos e tema claro. |
 | **Novidades 2.2.1 — temas** | Agora são **10 temas**: Escuro (original), Roxo & Creme (marca), Claro, Creme & café, Azul meia-noite, Verde floresta, Oceano, Pôr do sol, Rosé e Alto contraste. A escolha fica salva no dispositivo (engrenagem → Tema). |
 | **Novidades 2.2.1 — QR Code do convite** | Botão **QR Code** ao lado de "Copiar convite": gera no próprio computador (biblioteca MIT `qrcode-generator`, sem serviço externo) o QR do convite completo `glupstreamxd://glup-NNNN`, com o código curto, o link e o botão de copiar. |
@@ -72,7 +72,7 @@ O restante da base 2.1.1 foi preservado: perfil, figurinhas, voz (microfone sepa
 
 - **Áudio por aplicativo testado nesta máquina (Windows 10 22H2, build 19045), ainda não em Windows 11 nem com o Discord real.** Depois da correção do helper, `audio-helper.exe probe` responde `supported: true` (48 kHz, 2 canais, float 32 bits) também no Windows 10 19045, e a captura foi provada com dois tons ao mesmo tempo: o processo do tom de 440 Hz capturou só 440 Hz e o do tom de 1000 Hz capturou só 1000 Hz (0 nos demais bins). Na transmissão entre duas instâncias, o convidado recebeu o áudio do app do host (199.200 amostras) com 440 Hz em −31,5 dB e 1000 Hz em −85,4 dB. Se o Windows não suportar, o app continua avisando e transmitindo **sem áudio do PC** (nunca cai para loopback do sistema). Ainda falta o teste em Windows 11 e com o Discord real (agendamento com você); veja o roteiro abaixo.
 - **APK Android recompilado com chave nova.** A chave de assinatura original do APK 2.1.1 não estava nos arquivos fornecidos. O APK desta entrega mantém o pacote `com.glupstreamxd.mobile`, agora versão `2.2.1` (versionCode 6), assinado com a mesma chave de desenvolvimento da 2.2.0 (gerada no build, em `android-source/signing/debug.keystore`, fora do Git e guardada no pacote de entrega): instalar por cima da 2.2.0 funciona; instalar por cima de um APK de chave diferente (como o 2.1.1) é recusado pelo Android — desinstale antes (isso apaga nome/foto locais) ou assine com a chave original, se você a tiver, usando `-KeyStore`.
-- **Android testado no emulador oficial, ainda não em aparelho físico.** O APK 2.2.1 rodou no Android Emulator oficial (Android 16 / API 36, x86_64, WebView 133) e conversou de verdade com o PC 2.2.1: entrada por código curto, aprovação, chat com resposta e reação, cópia de código/convite/diagnóstico, exportação da conversa em `.txt` em Downloads, 10 temas, transmissão recebida e saída sem derrubar a sala (9/9 passos em `relatorios\provas\android-interop.txt`). Testes em aparelho físico (câmera/QR, seletor de fotos nativo, teclado real) ainda são recomendados.
+- **Android testado no emulador oficial, ainda não em aparelho físico.** O APK 2.2.1 rodou no Android Emulator oficial (Android 16 / API 36, x86_64, WebView 133) e conversou de verdade com o PC 2.2.1: entrada por código curto, aprovação, chat com resposta e reação, cópia de código/convite/diagnóstico, exportação da conversa em `.txt` em Downloads, 10 temas, transmissão recebida e saída sem derrubar a sala (9/9 passos). Testes em aparelho físico (câmera/QR, seletor de fotos nativo, teclado real) ainda são recomendados.
 - **Android é espectador.** Continua sem transmitir tela, sem áudio por aplicativo (é recurso do Windows), sem microfone/voz e sem envio de arquivos grandes (o botão fica desabilitado). O Android entra por código curto, pede aprovação, conversa (texto, figurinhas, resposta, reações, exportar `.txt`), copia código/convite/diagnóstico, vê a grade/foco e recebe as mesmas figurinhas/perfil. No Android 10+ a conversa exportada vai para **Downloads**; no Android 8/9 fica na pasta de Downloads do próprio app.
 - **Versões anteriores à 2.2.0 não conversam com a 2.2.1.** O protocolo mudou para a versão 4 na 2.2.0 (aprovação, streams de convidado, transferências) e a 2.2.1 mantém o mesmo protocolo. Atualize todos para 2.2.1 (PC e Android).
 - **Windows:** o instalador não tem assinatura comercial (como antes). O SmartScreen pode avisar. O app não tem telemetria nem cadastro; a consulta de atualização é manual e só lê a Release mais recente do GitHub.
@@ -113,18 +113,17 @@ Instale `android\GlupStreamXD-Android-2.2.1.apk` (também disponível em Ajuda �
 
 ## Testes desta versão
 
-| Teste | Resultado | Prova |
-|---|---|---|
-| Unitários (`npm test`) | **15/15** — protocolo 4, código curto e bloqueio de tentativas, sessão/aprovação, resposta/reação validadas, Pix CRC, estatísticas | `relatorios/provas/unitarios.txt` |
-| E2E oculto (`npm run test:e2e`) | **22/22** — F1–F5, QR Code, 10 temas, resposta/reação, exportar/diagnóstico, transferências de 18/64/96 MB; F1 agora valida o caminho suportado (aviso oculto e lista de apps) | `relatorios/provas/e2e.txt` |
-| Voz bidirecional (`npm run test:voice`) | **6/6** — host e convidado reais com microfone falso e `--mute-audio` (silencioso): host decodifica o convidado e mede RMS > 0 no WebAudio, convidado ouve o host, sair/voltar e as duas ordens de entrada, sem erros de página | `relatorios/provas/voz.txt` |
-| Áudio por aplicativo (provas locais) | `probe` → `supported: true` no Windows 10 19045; captura isolada 440 Hz × 1000 Hz; transmissão PC→PC com espectro 440 Hz −31,5 dB × 1000 Hz −85,4 dB | `relatorios/provas/audio-aplicativo.txt` |
-| Primeiro plano (`tests/foreground.cjs`) | **10/10** — duas janelas visíveis, QR, temas, chat, exportação, QR no layout de celular | `relatorios/provas/foreground.txt` |
-| Android real × PC (`tests/android-interop.cjs`) | **9/9** — APK 2.2.1 no emulador oficial Android 16 contra o PC 2.2.1 (inclui copiar código/diagnóstico e exportar conversa em Downloads) | `relatorios/provas/android-interop.txt` |
-| Pacote buildado e instalador NSIS | `win-unpacked` e instalação silenciosa abrem, mostram "Como funciona", trazem `audio-helper.exe` e o APK 2.2.1; desinstalação limpa | `relatorios/provas/pacote-buildado.txt`, `pacote-instalado.txt` |
-| APK | `aapt2`: `com.glupstreamxd.mobile`, versionCode 6, versionName 2.2.1, minSdk 26, targetSdk 36; `apksigner`: v2/v3 válidos | `relatorios/provas/apk-aapt.txt`, `apk-assinatura.txt` |
+| Teste | Resultado |
+|---|---|
+| Unitários (`npm test`) | **15/15** — protocolo 4, código curto e bloqueio de tentativas, sessão/aprovação, resposta/reação validadas, Pix CRC, estatísticas |
+| E2E oculto (`npm run test:e2e`) | **22/22** — F1–F5, QR Code, 10 temas, resposta/reação, exportar/diagnóstico, transferências de 18/64/96 MB; F1 agora valida o caminho suportado (aviso oculto e lista de apps) |
+| Voz bidirecional (`npm run test:voice`) | **6/6** — host e convidado reais com microfone falso e `--mute-audio` (silencioso): host decodifica o convidado e mede RMS > 0 no WebAudio, convidado ouve o host, sair/voltar e as duas ordens de entrada, sem erros de página |
+| Áudio por aplicativo (testes locais) | `probe` → `supported: true` no Windows 10 19045; captura isolada 440 Hz × 1000 Hz; transmissão PC→PC com espectro 440 Hz −31,5 dB × 1000 Hz −85,4 dB |
+| Primeiro plano (`tests/foreground.cjs`) | **10/10** — duas janelas visíveis, QR, temas, chat, exportação, QR no layout de celular |
+| Android real × PC (`tests/android-interop.cjs`) | **9/9** — APK 2.2.1 no emulador oficial Android 16 contra o PC 2.2.1 (inclui copiar código/diagnóstico e exportar conversa em Downloads) |
+| Pacote buildado e instalador NSIS | `win-unpacked` e instalação silenciosa abrem, mostram "Como funciona", trazem `audio-helper.exe` e o APK 2.2.1; desinstalação limpa |
+| APK | `aapt2`: `com.glupstreamxd.mobile`, versionCode 6, versionName 2.2.1, minSdk 26, targetSdk 36; `apksigner`: v2/v3 válidos |
 
-Capturas de tela: 13 "antes", 61 "depois", 15 de melhorias e 11 do emulador Android (no pacote de entrega, pasta `4-PROVAS-E-PRINTS`).
 
 ## Desenvolvimento e testes
 
@@ -136,7 +135,7 @@ npm.cmd start
 npm.cmd test            # testes unitários (protocolo 4, perfis, Pix, estatísticas)
 npm.cmd run test:e2e    # duas instâncias Electron ocultas: F1-F5 + chat + transferência 18/64/96 MB + QR/reações
 npm.cmd run test:voice  # duas instâncias Electron ocultas com microfone falso e --mute-audio (não sai som nos alto-falantes)
-node tests\foreground.cjs # duas janelas visíveis: temas, QR, resposta/reação e capturas em relatorios\prints\novos
+node tests\foreground.cjs # duas janelas visíveis: temas, QR, resposta/reação
 npm.cmd run test:prints # capturas depois em 820x600/1100x720/1920x1080, zooms 100/125/150% e mobile
 npm.cmd run build       # instalador NSIS em dist\
 ```
@@ -155,7 +154,6 @@ npm.cmd run build       # instalador NSIS em dist\
 - `android-source\` — projeto Android (WebView + Java) e `build.ps1`.
 - `android\GlupStreamXD-Android-2.2.1.apk` — APK embutido no instalador.
 - `tests\` — testes unitários, e2e, voz (`voice.cjs`), foreground, prints, packaged e smoke. O `voice.cjs` usa `--mute-audio` e não sai som nos alto-falantes; o teste manual de áudio por aplicativo toca tons de verdade (use volume baixo).
-- `relatorios\` — relatório final e provas dos testes (`relatorios\provas\`). As capturas de tela (antes/depois, melhorias e Android) ficam no pacote de entrega, fora do repositório, para não pesar no Git.
 
 ---
 
